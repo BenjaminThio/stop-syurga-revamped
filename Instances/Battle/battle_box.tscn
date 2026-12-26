@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://uy73bqvcp776"]
+
+[ext_resource type="Texture2D" uid="uid://c2ifyq3tpkryt" path="res://Sprites/record.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://465cfy5oim3b" path="res://Sprites/rewind.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://c30bytot8d5sc" path="res://Sprites/Uncategorized/battlefield.png" id="3"]
+[ext_resource type="Script" uid="uid://dap8jlsdhqw44" path="res://Scripts/Battle/battle_box.gd" id="4"]
+[ext_resource type="Script" uid="uid://n3svta32hua4" path="res://Scripts/Battle/recorder_sign.gd" id="5"]
+
+[sub_resource type="SpriteFrames" id="Signs"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="Left"]
+
+[sub_resource type="RectangleShape2D" id="Right"]
+
+[sub_resource type="RectangleShape2D" id="Top"]
+
+[sub_resource type="RectangleShape2D" id="Bottom"]
+
+[node name="BattleBox" type="NinePatchRect"]
+texture_filter = 1
+offset_left = 192.0
+offset_top = 336.0
+offset_right = 960.0
+offset_bottom = 528.0
+texture = ExtResource("3")
+patch_margin_left = 9
+patch_margin_top = 9
+patch_margin_right = 9
+patch_margin_bottom = 9
+script = ExtResource("4")
+
+[node name="Webs" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 8.0
+offset_right = -8.0
+
+[node name="Clip" type="Control" parent="."]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+
+[node name="Content" type="Node2D" parent="Clip"]
+physics_interpolation_mode = 1
+position = Vector2(-8, -8)
+
+[node name="SignCorner" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="RecorderSign" type="AnimatedSprite2D" parent="SignCorner"]
+visible = false
+sprite_frames = SubResource("Signs")
+offset = Vector2(-56, -32)
+script = ExtResource("5")
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Left" type="CollisionShape2D" parent="Walls"]
+shape = SubResource("Left")
+
+[node name="Right" type="CollisionShape2D" parent="Walls"]
+shape = SubResource("Right")
+
+[node name="Top" type="CollisionShape2D" parent="Walls"]
+shape = SubResource("Top")
+
+[node name="Bottom" type="CollisionShape2D" parent="Walls"]
+shape = SubResource("Bottom")

@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://Themes/leaderboard.tres" id="1"]
+[ext_resource type="Script" path="res://Scripts/Menus/Leaderboard/leaderboard_row.gd" id="2"]
+[ext_resource type="Script" path="res://Scripts/Components/localized_label.gd" id="3"]
+
+[node name="LeaderboardRow" type="PanelContainer"]
+custom_minimum_size = Vector2(0, 52)
+mouse_filter = 2
+theme = ExtResource("1")
+theme_type_variation = &"Row"
+script = ExtResource("2")
+
+[node name="Columns" type="HBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Badge" type="PanelContainer" parent="Columns"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(78, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"PlainBadge"
+
+[node name="Rank" type="Label" parent="Columns/Badge"]
+unique_name_in_owner = true
+auto_translate_mode = 2
+layout_mode = 2
+text = "#1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Name" type="Label" parent="Columns"]
+unique_name_in_owner = true
+auto_translate_mode = 2
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Frisk"
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="You" type="Label" parent="Columns"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_font_sizes/font_size = 22
+text = "LEADERBOARD_YOU"
+vertical_alignment = 1
+script = ExtResource("3")
+
+[node name="Score" type="Label" parent="Columns"]
+unique_name_in_owner = true
+auto_translate_mode = 2
+layout_mode = 2
+text = "10,000"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Unit" type="Label" parent="Columns"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
+theme_override_font_sizes/font_size = 22
+text = "LEADERBOARD_EXP"
+vertical_alignment = 1
+script = ExtResource("3")

@@ -1,0 +1,155 @@
+[gd_scene format=3 uid="uid://bnqguapi8ioxm"]
+
+[ext_resource type="Texture2D" uid="uid://bru36cl6prpor" path="res://Sprites/Uncategorized/villain.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://c2qire4ei6x5w" path="res://Sprites/yi_fan_mental_break_down.png" id="2"]
+[ext_resource type="Shader" uid="uid://cybjfhqs4a5t3" path="res://Shaders/dissolve.gdshader" id="3"]
+[ext_resource type="Texture2D" uid="uid://lndan2ak6sq2" path="res://Sprites/Bubbles/bubble_2.png" id="4"]
+[ext_resource type="Script" uid="uid://4i1ex6v3rodk" path="res://Scripts/Battle/villain.gd" id="5"]
+[ext_resource type="Script" uid="uid://csiqx573uc2oh" path="res://Scripts/Components/shaker.gd" id="6"]
+[ext_resource type="Script" uid="uid://dmqul47wjex4v" path="res://Scripts/Battle/villain_shield.gd" id="7"]
+[ext_resource type="Texture2D" uid="uid://ea2ae2ocdgem" path="res://Sprites/Uncategorized/villain_shield.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://bpoj87wiaih2y" path="res://Sprites/dust.png" id="9"]
+[ext_resource type="Script" uid="uid://bekm7vyjldyt4" path="res://Scripts/Battle/speech_bubble.gd" id="10"]
+[ext_resource type="FontFile" uid="uid://bnqnorxd15wy6" path="res://Fonts/papyrus.ttf" id="11"]
+[ext_resource type="Script" uid="uid://ctyd7wuar1hlg" path="res://Scripts/Components/typewriter.gd" id="12"]
+
+[sub_resource type="SpriteFrames" id="Faces"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="ShaderMaterial" id="Dissolve"]
+shader = ExtResource("3")
+shader_parameter/progress = 0.0
+resource_local_to_scene = true
+
+[sub_resource type="StyleBoxFlat" id="BarBack"]
+bg_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="BarFill"]
+bg_color = Color(0, 1, 0, 1)
+
+[sub_resource type="CircleShape2D" id="Circle"]
+radius = 112.0
+
+[sub_resource type="StyleBoxTexture" id="Bubble"]
+texture = ExtResource("4")
+texture_margin_left = 48.0
+texture_margin_top = 32.0
+texture_margin_right = 48.0
+texture_margin_bottom = 32.0
+content_margin_left = 21.0
+content_margin_top = 8.0
+content_margin_right = 9.0
+content_margin_bottom = 8.0
+
+[sub_resource type="Curve" id="Shrink"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -1.5, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Fade"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="Villain" type="Node2D"]
+script = ExtResource("5")
+is_spareable = true
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+material = SubResource("Dissolve")
+scale = Vector2(0.3, 0.3)
+sprite_frames = SubResource("Faces")
+
+[node name="Shaker" type="Node" parent="Sprite"]
+script = ExtResource("6")
+axes = Vector2(1, 0)
+shakes_per_second = 30.0
+
+[node name="Shield" type="Area2D" parent="."]
+script = ExtResource("7")
+hurts = false
+stops_bullets = true
+
+[node name="Picture" type="Sprite2D" parent="Shield"]
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("8")
+
+[node name="Collision" type="CollisionShape2D" parent="Shield"]
+shape = SubResource("Circle")
+
+[node name="Dust" type="CPUParticles2D" parent="."]
+position = Vector2(0, -110)
+emitting = false
+amount = 500
+lifetime = 1.1
+randomness = 0.4
+emission_shape = 3
+emission_rect_extents = Vector2(70, 6)
+direction = Vector2(0.2, -1)
+spread = 35.0
+gravity = Vector2(20, -60)
+initial_velocity_min = 30.0
+initial_velocity_max = 130.0
+scale_amount_min = 1.5
+scale_amount_max = 4.0
+scale_amount_curve = SubResource("Shrink")
+color_ramp = SubResource("Fade")
+
+[node name="SpareParticles" type="CPUParticles2D" parent="."]
+texture_filter = 1
+emitting = false
+amount = 20
+texture = ExtResource("9")
+lifetime = 0.9
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+flatness = 0.4
+gravity = Vector2(0, 40)
+initial_velocity_min = 150.0
+initial_velocity_max = 250.0
+damping_min = 180.0
+damping_max = 240.0
+scale_amount_min = 0.5
+scale_amount_curve = SubResource("Shrink")
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+visible = false
+offset_left = -120.0
+offset_top = 144.0
+offset_right = 120.0
+offset_bottom = 158.0
+theme_override_styles/background = SubResource("BarBack")
+theme_override_styles/fill = SubResource("BarFill")
+show_percentage = false
+
+[node name="Speech" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(224, 96)
+texture_filter = 1
+offset_left = 96.0
+offset_top = -26.0
+offset_right = 320.0
+offset_bottom = 70.0
+theme_override_styles/panel = SubResource("Bubble")
+script = ExtResource("10")
+
+[node name="Text" type="Label" parent="Speech"]
+custom_minimum_size = Vector2(194, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = 0
+theme_override_fonts/font = ExtResource("11")
+theme_override_font_sizes/font_size = 16
+uppercase = true
+script = ExtResource("12")
+voice = &"txt_yifan"

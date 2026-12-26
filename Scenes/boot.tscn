@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://kp3y8n4860ql"]
+
+[ext_resource type="Script" path="res://Scripts/Core/boot.gd" id="1"]
+[ext_resource type="Script" path="res://Scripts/Core/shader_warm_up.gd" id="2"]
+[ext_resource type="FontFile" uid="uid://bmyqsxw0abb7v" path="res://Fonts/DTM-Mono.otf" id="3"]
+[ext_resource type="Script" uid="uid://dguxbe2l5icqq" path="res://Scripts/Components/localized_label.gd" id="4"]
+[ext_resource type="Script" path="res://Scripts/Components/loading_heart.gd" id="5"]
+
+[node name="Boot" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+script = ExtResource("1")
+
+[node name="ShaderWarmUp" type="Node2D" parent="."]
+script = ExtResource("2")
+
+[node name="Cover" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 1)
+
+[node name="Prompt" type="Label" parent="Cover"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 32
+text = "UI_CLICK_TO_START"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("4")
+
+[node name="LoadingHeart" type="Sprite2D" parent="Cover"]
+position = Vector2(576, 324)
+script = ExtResource("5")

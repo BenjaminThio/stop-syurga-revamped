@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bak8i2dp0odky"]
+
+[ext_resource type="Script" uid="uid://dguxbe2l5icqq" path="res://Scripts/Components/localized_label.gd" id="1"]
+
+[node name="Letter" type="Label"]
+auto_translate_mode = 2
+custom_minimum_size = Vector2(0, 46)
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 36
+text = "A"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("1")

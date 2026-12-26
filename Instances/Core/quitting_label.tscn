@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="FontFile" uid="uid://0ni3xtjq5btw" path="res://Fonts/Mars_Needs_Cunnilingus.ttf" id="1"]
+[ext_resource type="Script" path="res://Scripts/Components/localized_label.gd" id="2"]
+
+[node name="QuittingLabel" type="Label"]
+texture_filter = 1
+offset_left = 14.0
+offset_top = 10.0
+offset_right = 134.0
+offset_bottom = 37.0
+self_modulate = Color(0.898039, 0.898039, 0.898039, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("1")
+theme_override_font_sizes/font_size = 24
+script = ExtResource("2")

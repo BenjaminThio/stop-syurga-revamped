@@ -1,63 +1,128 @@
-[gd_scene load_steps=5 format=3 uid="uid://dccg5oar6pr1d"]
+[gd_scene format=3 uid="uid://dccg5oar6pr1d"]
 
-[ext_resource type="Script" path="res://Scripts/intro.gd" id="1_odop8"]
-[ext_resource type="Texture2D" uid="uid://ccebgt2it2qf2" path="res://Sprites/Intro/intro1.png" id="2_utael"]
-[ext_resource type="AudioStream" uid="uid://d2hupf2bq8ber" path="res://Musics/mus_intro.ogg" id="3_5lv1a"]
-[ext_resource type="Script" path="res://Scripts/intro_text_manager.gd" id="4_xxcof"]
+[ext_resource type="Script" path="res://Scripts/Intro/intro.gd" id="1_intro"]
+[ext_resource type="Script" path="res://Scripts/Components/localized_label.gd" id="2_label"]
+[ext_resource type="FontFile" uid="uid://bmyqsxw0abb7v" path="res://Fonts/DTM-Mono.otf" id="3_font"]
+[ext_resource type="Texture2D" uid="uid://ccebgt2it2qf2" path="res://Sprites/Intro/intro1.png" id="pic_1"]
+[ext_resource type="Texture2D" uid="uid://cyv5xt8wjw321" path="res://Sprites/Intro/intro2.png" id="pic_2"]
+[ext_resource type="Texture2D" uid="uid://d1coke3offtle" path="res://Sprites/Intro/intro3.png" id="pic_3"]
+[ext_resource type="Texture2D" uid="uid://b5esnhptpuihr" path="res://Sprites/Intro/intro4.png" id="pic_4"]
+[ext_resource type="Texture2D" uid="uid://qcid6cvljfrf" path="res://Sprites/Intro/intro5.png" id="pic_5"]
+[ext_resource type="Texture2D" uid="uid://ckhwqb7iua2io" path="res://Sprites/Intro/intro6.png" id="pic_6"]
+[ext_resource type="Texture2D" uid="uid://c7gy7nhjhgjix" path="res://Sprites/Intro/intro7.png" id="pic_7"]
+[ext_resource type="PackedScene" uid="uid://cnbve4dwae8nr" path="res://Instances/intro_8.tscn" id="pic_8"]
+[ext_resource type="PackedScene" uid="uid://deyoubofwa06" path="res://Instances/intro_9.tscn" id="pic_9"]
 
-[node name="Intro" type="Control"]
+[node name="Intro" type="Control" node_paths=PackedStringArray("pictures")]
+physics_interpolation_mode = 2
 texture_filter = 1
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("1_odop8")
-
-[node name="Control" type="Control" parent="."]
-clip_contents = true
 anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+script = ExtResource("1_intro")
+pictures = [NodePath("Pictures/Picture1"), NodePath("Pictures/Picture2"), NodePath("Pictures/Picture3"), NodePath("Pictures/Picture4"), NodePath("Pictures/Picture5"), NodePath("Pictures/Picture6"), NodePath("Pictures/Picture7"), NodePath("Pictures/Picture8"), NodePath("Pictures/Picture9")]
+
+[node name="Pictures" type="Control" parent="."]
+clip_contents = true
+layout_mode = 0
 offset_left = 376.0
 offset_top = 20.0
 offset_right = 776.0
 offset_bottom = 320.0
 
-[node name="Image" type="TextureRect" parent="Control"]
+[node name="Picture1" type="TextureRect" parent="Pictures"]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.269
-anchor_right = 0.5
-anchor_bottom = 0.269
-offset_left = -200.0
-offset_top = -80.7
-offset_right = 200.0
-offset_bottom = 219.3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_utael")
+texture = ExtResource("pic_1")
 expand_mode = 1
 
-[node name="ScrollContainer" type="ScrollContainer" parent="."]
+[node name="Picture2" type="TextureRect" parent="Pictures"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("pic_2")
+expand_mode = 1
+
+[node name="Picture3" type="TextureRect" parent="Pictures"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("pic_3")
+expand_mode = 1
+
+[node name="Picture4" type="TextureRect" parent="Pictures"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("pic_4")
+expand_mode = 1
+
+[node name="Picture5" type="TextureRect" parent="Pictures"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("pic_5")
+expand_mode = 1
+
+[node name="Picture6" type="TextureRect" parent="Pictures"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("pic_6")
+expand_mode = 1
+
+[node name="Picture7" type="TextureRect" parent="Pictures"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("pic_7")
+expand_mode = 1
+
+[node name="Picture8" parent="Pictures" instance=ExtResource("pic_8")]
+
+[node name="Picture9" parent="Pictures" instance=ExtResource("pic_9")]
+
+[node name="Text" type="Label" parent="."]
+unique_name_in_owner = true
+auto_translate_mode = 2
 layout_mode = 0
 offset_left = 256.0
 offset_top = 384.0
-offset_right = 904.0
+offset_right = 896.0
 offset_bottom = 648.0
-follow_focus = true
-horizontal_scroll_mode = 0
-
-[node name="LinesContainer" type="VBoxContainer" parent="ScrollContainer"]
-custom_minimum_size = Vector2(640, 264)
-layout_mode = 2
-theme_override_constants/separation = 0
-script = ExtResource("4_xxcof")
-
-[node name="BackgroundMusic" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("3_5lv1a")
-pitch_scale = 1.02
-bus = &"bgm"
-
-[node name="Camera2D" type="Camera2D" parent="."]
-position = Vector2(576, 324)
+theme_override_constants/line_spacing = 0
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 30
+autowrap_mode = 3
+visible_characters_behavior = 1
+script = ExtResource("2_label")

@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://ctim7e7ouuvf"]
+
+[ext_resource type="Texture2D" uid="uid://btft7xuaf58h6" path="res://Sprites/Pvz/pea.png" id="1_74svk"]
+[ext_resource type="Texture2D" uid="uid://3tj8ieoef5fi" path="res://Sprites/Pvz/snow_pea.png" id="2_iswnp"]
+
+[node name="Node2D" type="Node2D"]
+texture_filter = 1
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 128.0
+offset_bottom = 64.0
+
+[node name="Pea" type="Sprite2D" parent="."]
+position = Vector2(32, 32)
+scale = Vector2(2, 2)
+texture = ExtResource("1_74svk")
+
+[node name="SnowPea" type="Sprite2D" parent="."]
+position = Vector2(96, 32)
+scale = Vector2(2, 2)
+texture = ExtResource("2_iswnp")

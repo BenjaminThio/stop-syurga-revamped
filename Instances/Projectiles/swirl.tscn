@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://d1bfv2gv3dwa2"]
+
+[ext_resource type="Script" uid="uid://bn8v4bgkf4ecp" path="res://Scripts/Battle/Projectiles/swirl.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://dc8bst4onebb7" path="res://Instances/Projectiles/plain_white_spear.tscn" id="2"]
+
+[node name="Swirl" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Spear1" parent="." instance=ExtResource("2")]
+position = Vector2(0, -256)
+rotation = 3.14159
+
+[node name="Spear2" parent="." instance=ExtResource("2")]
+position = Vector2(184, -184)
+rotation = -2.35619
+
+[node name="Spear3" parent="." instance=ExtResource("2")]
+position = Vector2(256, 0)
+rotation = -1.5708
+
+[node name="Spear4" parent="." instance=ExtResource("2")]
+position = Vector2(184, 184)
+rotation = -0.785398
+
+[node name="Spear5" parent="." instance=ExtResource("2")]
+position = Vector2(0, 256)
+rotation = 0
+
+[node name="Spear6" parent="." instance=ExtResource("2")]
+position = Vector2(-184, 184)
+rotation = 0.785398
+
+[node name="Spear7" parent="." instance=ExtResource("2")]
+position = Vector2(-256, 0)
+rotation = 1.5708
+
+[node name="Spear8" parent="." instance=ExtResource("2")]
+position = Vector2(-184, -184)
+rotation = 2.35619

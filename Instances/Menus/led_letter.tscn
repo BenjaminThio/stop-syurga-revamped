@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bt6tm11g42m5a"]
+
+[ext_resource type="FontFile" uid="uid://bmyqsxw0abb7v" path="res://Fonts/DTM-Mono.otf" id="1"]
+[ext_resource type="Script" uid="uid://dguxbe2l5icqq" path="res://Scripts/Components/localized_label.gd" id="2"]
+
+[node name="LedLetter" type="Label"]
+auto_translate_mode = 2
+custom_minimum_size = Vector2(20, 0)
+theme_override_fonts/font = ExtResource("1")
+theme_override_font_sizes/font_size = 36
+text = "E"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+script = ExtResource("2")

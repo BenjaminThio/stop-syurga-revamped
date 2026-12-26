@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Core/Touch/screen_fit.gd" id="2"]
+[ext_resource type="Script" path="res://Scripts/Core/Touch/direction_pad.gd" id="3"]
+[ext_resource type="Script" path="res://Scripts/Core/Touch/touch_button.gd" id="4"]
+[ext_resource type="FontFile" uid="uid://bj0sypkfjqyly" path="res://Fonts/DTM-Sans.otf" id="5"]
+
+[node name="TouchControls" type="CanvasLayer"]
+layer = 105
+
+[node name="ScreenFit" type="CanvasLayer" parent="."]
+layer = 90
+script = ExtResource("2")
+
+[node name="Covers" type="Node2D" parent="ScreenFit"]
+
+[node name="Pad" type="Node2D" parent="."]
+script = ExtResource("3")
+
+[node name="Confirm" type="Node2D" parent="."]
+script = ExtResource("4")
+action = &"accept"
+letter = "Z"
+font = ExtResource("5")
+
+[node name="Cancel" type="Node2D" parent="."]
+script = ExtResource("4")
+action = &"cancel"
+letter = "X"
+font = ExtResource("5")
+
+[node name="Flashlight" type="Node2D" parent="."]
+script = ExtResource("4")
+action = &"flashlight"
+letter = "F"
+font = ExtResource("5")

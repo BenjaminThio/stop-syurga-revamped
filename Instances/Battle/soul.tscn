@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://ce331k5k2onbo"]
+
+[ext_resource type="Texture2D" uid="uid://cxballbtr12s" path="res://Sprites/PlayerHeart/Default/000.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://cfq1widkwswom" path="res://Sprites/PlayerHeart/Split/000.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://bqagwmsr4wurd" path="res://Sprites/shield_1.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://b775g0l7cj4yc" path="res://Sprites/shield_2.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://bn3ebxrjns1on" path="res://Sprites/Flee/leg_idle.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://c4u42onnx66tf" path="res://Sprites/Flee/leg_walk.png" id="6"]
+[ext_resource type="Script" uid="uid://b8x40e0kd3mog" path="res://Scripts/Battle/Soul/soul.gd" id="7"]
+[ext_resource type="Script" uid="uid://dfhwn6xrh6s2x" path="res://Scripts/Battle/Soul/shield.gd" id="8"]
+[ext_resource type="Texture2D" uid="uid://bwtf26sow2qnn" path="res://Sprites/green_circle.png" id="9"]
+
+[sub_resource type="SpriteFrames" id="Heart"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2")
+}],
+"loop": false,
+"name": &"split",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="Plate"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="Legs"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6")
+}],
+"loop": true,
+"name": &"flee",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="Body"]
+radius = 8.0
+
+[sub_resource type="CircleShape2D" id="Hurt"]
+radius = 8.0
+
+[sub_resource type="RectangleShape2D" id="ShieldShape"]
+size = Vector2(60, 14)
+
+[node name="Soul" type="CharacterBody2D"]
+texture_filter = 1
+scale = Vector2(1.12, 1.12)
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("7")
+
+[node name="Legs" type="AnimatedSprite2D" parent="."]
+visible = false
+sprite_frames = SubResource("Legs")
+animation = &"flee"
+offset = Vector2(0, -4)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("Heart")
+animation = &"split"
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+shape = SubResource("Body")
+disabled = true
+
+[node name="HurtArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="HurtArea"]
+shape = SubResource("Hurt")
+
+[node name="Shield" type="Node2D" parent="."]
+visible = false
+script = ExtResource("8")
+
+[node name="Circle" type="Sprite2D" parent="Shield"]
+texture = ExtResource("9")
+
+[node name="Plate" type="Node2D" parent="Shield"]
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Shield/Plate"]
+position = Vector2(0, -23.5)
+sprite_frames = SubResource("Plate")
+
+[node name="Area" type="Area2D" parent="Shield"]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="Shield/Area"]
+position = Vector2(0, -28.5)
+shape = SubResource("ShieldShape")

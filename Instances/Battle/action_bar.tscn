@@ -1,0 +1,252 @@
+[gd_scene format=3 uid="uid://b0p3fk587bfip"]
+
+[ext_resource type="Script" uid="uid://bilffpljgnjhr" path="res://Scripts/Battle/action_bar.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://c0pj2ixj20fls" path="res://Sprites/Actions/Chinese/fight.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://s8bndd2v6xhy" path="res://Sprites/Actions/Chinese/fight_hovered.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://cvq5vhmd35rqj" path="res://Sprites/Actions/English/fight.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://cvjyjh5xsclis" path="res://Sprites/Actions/English/fight_hovered.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://b18t1oro3tdxj" path="res://Sprites/Actions/Japanese/fight.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://b2ipsf4ioq3rx" path="res://Sprites/Actions/Japanese/fight_hovered.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://bui23k8wehvy8" path="res://Sprites/Actions/Malay/fight.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://d0gxtfu2ttakh" path="res://Sprites/Actions/Malay/fight_hovered.png" id="9"]
+[ext_resource type="Texture2D" uid="uid://6bk7e0baykgt" path="res://Sprites/Actions/Chinese/act.png" id="10"]
+[ext_resource type="Texture2D" uid="uid://cvhj46cdn2vli" path="res://Sprites/Actions/Chinese/act_hovered.png" id="11"]
+[ext_resource type="Texture2D" uid="uid://d2n6xuybdhtfw" path="res://Sprites/Actions/English/act.png" id="12"]
+[ext_resource type="Texture2D" uid="uid://ixbrgxcxhv3i" path="res://Sprites/Actions/English/act_hovered.png" id="13"]
+[ext_resource type="Texture2D" uid="uid://kny5lflcu1ic" path="res://Sprites/Actions/Japanese/act.png" id="14"]
+[ext_resource type="Texture2D" uid="uid://chkqee7y1s5ja" path="res://Sprites/Actions/Japanese/act_hovered.png" id="15"]
+[ext_resource type="Texture2D" uid="uid://36oae0035iyc" path="res://Sprites/Actions/Malay/act.png" id="16"]
+[ext_resource type="Texture2D" uid="uid://cvy3pguyecw80" path="res://Sprites/Actions/Malay/act_hovered.png" id="17"]
+[ext_resource type="Texture2D" uid="uid://d4m2k82s3s18b" path="res://Sprites/Actions/Chinese/item.png" id="18"]
+[ext_resource type="Texture2D" uid="uid://bqlwfoduqw5g4" path="res://Sprites/Actions/Chinese/item_hovered.png" id="19"]
+[ext_resource type="Texture2D" uid="uid://rw406vpavma6" path="res://Sprites/Actions/English/item.png" id="20"]
+[ext_resource type="Texture2D" uid="uid://erphoawbup6k" path="res://Sprites/Actions/English/item_hovered.png" id="21"]
+[ext_resource type="Texture2D" uid="uid://bp401kt23dsp6" path="res://Sprites/Actions/Japanese/item.png" id="22"]
+[ext_resource type="Texture2D" uid="uid://bo4xpvqwdry7q" path="res://Sprites/Actions/Japanese/item_hovered.png" id="23"]
+[ext_resource type="Texture2D" uid="uid://dbrh6uv17aif" path="res://Sprites/Actions/Malay/item.png" id="24"]
+[ext_resource type="Texture2D" uid="uid://b681rtac6nl1s" path="res://Sprites/Actions/Malay/item_hovered.png" id="25"]
+[ext_resource type="Texture2D" uid="uid://dkcdhm72y46jr" path="res://Sprites/Actions/Chinese/mercy.png" id="26"]
+[ext_resource type="Texture2D" uid="uid://bxrje3kby4qfr" path="res://Sprites/Actions/Chinese/mercy_hovered.png" id="27"]
+[ext_resource type="Texture2D" uid="uid://bpmtgpugeiipu" path="res://Sprites/Actions/English/mercy.png" id="28"]
+[ext_resource type="Texture2D" uid="uid://j0ich4b1s41s" path="res://Sprites/Actions/English/mercy_hovered.png" id="29"]
+[ext_resource type="Texture2D" uid="uid://bso0d8342x1ik" path="res://Sprites/Actions/Japanese/mercy.png" id="30"]
+[ext_resource type="Texture2D" uid="uid://b5ccgr3evhci5" path="res://Sprites/Actions/Japanese/mercy_hovered.png" id="31"]
+[ext_resource type="Texture2D" uid="uid://ccx3iydve1miy" path="res://Sprites/Actions/Malay/mercy.png" id="32"]
+[ext_resource type="Texture2D" uid="uid://b8ryyu53p8ww3" path="res://Sprites/Actions/Malay/mercy_hovered.png" id="33"]
+
+[sub_resource type="SpriteFrames" id="Fight"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3")
+}],
+"loop": true,
+"name": &"chinese",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7")
+}],
+"loop": true,
+"name": &"japanese",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9")
+}],
+"loop": true,
+"name": &"malay",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="Act"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11")
+}],
+"loop": true,
+"name": &"chinese",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15")
+}],
+"loop": true,
+"name": &"japanese",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17")
+}],
+"loop": true,
+"name": &"malay",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="Item"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("18")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19")
+}],
+"loop": true,
+"name": &"chinese",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("20")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("22")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23")
+}],
+"loop": true,
+"name": &"japanese",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("24")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25")
+}],
+"loop": true,
+"name": &"malay",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="Mercy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("26")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27")
+}],
+"loop": true,
+"name": &"chinese",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("28")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("30")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31")
+}],
+"loop": true,
+"name": &"japanese",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("32")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33")
+}],
+"loop": true,
+"name": &"malay",
+"speed": 5.0
+}]
+
+[node name="ActionBar" type="Node2D"]
+texture_filter = 1
+position = Vector2(576, 597)
+script = ExtResource("1")
+
+[node name="Fight" type="AnimatedSprite2D" parent="."]
+position = Vector2(-363.055, -1)
+scale = Vector2(1.30909, 1.33333)
+sprite_frames = SubResource("Fight")
+offset = Vector2(39, 0)
+
+[node name="Act" type="AnimatedSprite2D" parent="."]
+position = Vector2(-155.055, -1)
+scale = Vector2(1.30909, 1.33333)
+sprite_frames = SubResource("Act")
+offset = Vector2(39, 0)
+
+[node name="Item" type="AnimatedSprite2D" parent="."]
+position = Vector2(52.9454, -1)
+scale = Vector2(1.30909, 1.33333)
+sprite_frames = SubResource("Item")
+offset = Vector2(39, 0)
+
+[node name="Mercy" type="AnimatedSprite2D" parent="."]
+position = Vector2(260.945, -1)
+scale = Vector2(1.30909, 1.33333)
+sprite_frames = SubResource("Mercy")
+offset = Vector2(39, 0)

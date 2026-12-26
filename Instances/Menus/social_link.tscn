@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bij2uy6xviy1n"]
+
+[ext_resource type="Script" uid="uid://llxrbmcj2mbh" path="res://Scripts/Menus/social_link.gd" id="1"]
+
+[node name="SocialLink" type="TextureButton"]
+custom_minimum_size = Vector2(64, 64)
+focus_mode = 0
+mouse_default_cursor_shape = 2
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("1")

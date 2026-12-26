@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://b6q0hnbxxlov3"]
+
+[ext_resource type="Script" uid="uid://cw2n78qu7qws2" path="res://Scripts/Battle/Projectiles/croissant.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://jywcce6s3xt8" path="res://Sprites/croissant.png" id="2"]
+
+[sub_resource type="RectangleShape2D" id="Shape"]
+size = Vector2(39, 32)
+
+[node name="Croissant" type="Area2D"]
+texture_filter = 1
+script = ExtResource("1")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+position = Vector2(0, 0)
+shape = SubResource("Shape")

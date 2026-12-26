@@ -1,4 +1,4 @@
-[gd_resource type="AudioBusLayout" load_steps=2 format=3 uid="uid://cjplv70alwmvh"]
+[gd_resource type="AudioBusLayout" format=3 uid="uid://cjplv70alwmvh"]
 
 [sub_resource type="AudioEffectReverb" id="AudioEffectReverb_ksrmn"]
 resource_name = "Reverb"

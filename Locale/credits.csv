@@ -1,0 +1,40 @@
+keys,en
+CREDITS_PROGRAMMING,Programming and Coding
+CREDITS_MECHANICS,Game Mechanics
+CREDITS_BATTLE,Battle System
+CREDITS_ATTACKS,Attack Patterns Design
+CREDITS_STORY,Storylines and Scripts
+CREDITS_INTRO,Intro
+CREDITS_NAMING,Naming Scene
+CREDITS_MAIN_MENU,Main Menu
+CREDITS_SETTINGS,Settings
+CREDITS_SINGLE_ATTACK,Single Attack
+CREDITS_ENCOUNTER,Encounter Villain Scene
+CREDITS_ANIMATION,Animation
+CREDITS_SHADERS,Shaders
+CREDITS_AUDIO_SYSTEM,Audio System
+CREDITS_AUDIO_LOADER,Audio Files Loader
+CREDITS_PHOTOGRAPHS,Photograph Manipulation
+CREDITS_SPRITES,Sprites
+CREDITS_GAME_UI,Game UI
+CREDITS_GLOBAL_DATA,Global Data
+CREDITS_DATABASE,Database
+CREDITS_TOOLS,Tools and Reusable\nComponents
+CREDITS_EASTER_EGG,Easter Egg Scene
+CREDITS_MODELLING,3d modelling\n(Easter Egg Museum)
+CREDITS_LIGHTING,Lighting and Bake Lightmap\n(Easter Egg Museum)
+CREDITS_LEADERBOARD,Leaderboard
+CREDITS_TRANSLATOR,Languages Translator
+CREDITS_KINDNESS_SHIELD,Kindness Shield Rotation\nMechanics
+CREDITS_SHIELD_CODING,Benjamin Thio (Coding)
+CREDITS_SHIELD_LOGIC,Edmund Lim (Logics)
+CREDITS_SOUNDS,Sounds
+CREDITS_MUSIC,Musics or Soundtracks
+CREDITS_TRAILBLAZER,Trailblazer
+CREDITS_GAME_TEST,Game Test
+CREDITS_REFERENCE,Reference
+CREDITS_SPECIAL_THANKS,Special Thanks
+CREDITS_THANKS_VILLAIN,Teh Yi Fan (Prototype of the villain)
+CREDITS_THANKS_HERO,Loh Zen thye (Prototype of the main character)
+CREDITS_THANKS_SUGGESTIONS,Edmund Lim Zee Em (Provided good suggestions)
+CREDITS_POWERED_BY,Powered by

@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://d3864bohjy6fx"]
+
+[ext_resource type="Texture2D" uid="uid://d38i25fbbd0b3" path="res://Sprites/disco_ball.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://bdbkd3qp771xb" path="res://Sprites/disco_ball_hit.png" id="2"]
+[ext_resource type="Script" uid="uid://bs0akgkndtshv" path="res://Scripts/Battle/Projectiles/disco_ball.gd" id="3"]
+[ext_resource type="Script" uid="uid://blqasn8dvnsjl" path="res://Scripts/Battle/hit_box.gd" id="4"]
+
+[sub_resource type="SpriteFrames" id="Frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="Body"]
+radius = 29.0
+
+[sub_resource type="RectangleShape2D" id="Beam"]
+size = Vector2(4, 648)
+
+[node name="DiscoBall" type="Area2D"]
+texture_filter = 1
+script = ExtResource("3")
+stops_bullets = true
+
+[node name="Beams" type="Node2D" parent="."]
+position = Vector2(0, 18)
+rotation = -0.261799
+
+[node name="Beam1" type="Area2D" parent="Beams"]
+rotation = 0
+script = ExtResource("4")
+kind = 1
+damage_multiplier = 3
+
+[node name="Light" type="ColorRect" parent="Beams/Beam1"]
+offset_left = -2.0
+offset_right = 2.0
+offset_bottom = 648.0
+mouse_filter = 2
+
+[node name="Collision" type="CollisionShape2D" parent="Beams/Beam1"]
+position = Vector2(0, 324)
+shape = SubResource("Beam")
+
+[node name="Beam2" type="Area2D" parent="Beams"]
+rotation = 1.25664
+script = ExtResource("4")
+kind = 1
+damage_multiplier = 3
+
+[node name="Light" type="ColorRect" parent="Beams/Beam2"]
+offset_left = -2.0
+offset_right = 2.0
+offset_bottom = 648.0
+mouse_filter = 2
+
+[node name="Collision" type="CollisionShape2D" parent="Beams/Beam2"]
+position = Vector2(0, 324)
+shape = SubResource("Beam")
+
+[node name="Beam3" type="Area2D" parent="Beams"]
+rotation = 2.51327
+script = ExtResource("4")
+kind = 1
+damage_multiplier = 3
+
+[node name="Light" type="ColorRect" parent="Beams/Beam3"]
+offset_left = -2.0
+offset_right = 2.0
+offset_bottom = 648.0
+mouse_filter = 2
+
+[node name="Collision" type="CollisionShape2D" parent="Beams/Beam3"]
+position = Vector2(0, 324)
+shape = SubResource("Beam")
+
+[node name="Beam4" type="Area2D" parent="Beams"]
+rotation = 3.76991
+script = ExtResource("4")
+kind = 1
+damage_multiplier = 3
+
+[node name="Light" type="ColorRect" parent="Beams/Beam4"]
+offset_left = -2.0
+offset_right = 2.0
+offset_bottom = 648.0
+mouse_filter = 2
+
+[node name="Collision" type="CollisionShape2D" parent="Beams/Beam4"]
+position = Vector2(0, 324)
+shape = SubResource("Beam")
+
+[node name="Beam5" type="Area2D" parent="Beams"]
+rotation = 5.02655
+script = ExtResource("4")
+kind = 1
+damage_multiplier = 3
+
+[node name="Light" type="ColorRect" parent="Beams/Beam5"]
+offset_left = -2.0
+offset_right = 2.0
+offset_bottom = 648.0
+mouse_filter = 2
+
+[node name="Collision" type="CollisionShape2D" parent="Beams/Beam5"]
+position = Vector2(0, 324)
+shape = SubResource("Beam")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("Frames")
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+position = Vector2(0, 18)
+shape = SubResource("Body")

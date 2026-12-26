@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://d06bn7sy7dh8j"]
+
+[ext_resource type="StyleBox" uid="uid://dyny0grdg6ckp" path="res://StyleBoxes/normal_key_button.tres" id="1"]
+[ext_resource type="StyleBox" uid="uid://dlxo4c8dkira0" path="res://StyleBoxes/hover_key_button.tres" id="2"]
+[ext_resource type="StyleBox" uid="uid://b1jtbce5ecoaw" path="res://StyleBoxes/pressed_key_button.tres" id="3"]
+[ext_resource type="StyleBox" uid="uid://bc1semd8x4now" path="res://StyleBoxes/disabled_key_button.tres" id="4"]
+[ext_resource type="Script" uid="uid://buqiuci5002du" path="res://Scripts/Menus/key_button.gd" id="5"]
+
+[sub_resource type="StyleBoxEmpty" id="nothing"]
+
+[node name="KeyButton" type="Button"]
+auto_translate_mode = 2
+custom_minimum_size = Vector2(64, 64)
+focus_mode = 0
+theme_override_colors/font_disabled_color = Color(0.313726, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0.27451, 0.27451, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0.27451, 0.27451, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = ExtResource("1")
+theme_override_styles/hover = ExtResource("2")
+theme_override_styles/pressed = ExtResource("3")
+theme_override_styles/hover_pressed = ExtResource("3")
+theme_override_styles/disabled = ExtResource("4")
+theme_override_styles/focus = SubResource("nothing")
+toggle_mode = true
+text = "W"
+script = ExtResource("5")

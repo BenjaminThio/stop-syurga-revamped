@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dc8bst4onebb7"]
+
+[ext_resource type="Script" uid="uid://blqasn8dvnsjl" path="res://Scripts/Battle/hit_box.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://c3sa3g44taf77" path="res://Sprites/white_spear.png" id="2"]
+
+[node name="PlainWhiteSpear" type="Area2D"]
+texture_filter = 1
+scale = Vector2(0.7, 0.7)
+script = ExtResource("1")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+
+[node name="Collision" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-3.5, -46.5, -3.5, -39.5, -6.5, -39.5, -6.5, -33.5, -9.5, -33.5, -9.5, -23.5, -12.5, -23.5, -12.5, -7.5, -9.5, -7.5, -9.5, -10.5, -3.5, -10.5, -3.5, 46.5, 3.5, 46.5, 3.5, -10.5, 9.5, -10.5, 9.5, -7.5, 12.5, -7.5, 12.5, -23.5, 9.5, -23.5, 9.5, -33.5, 6.5, -33.5, 6.5, -39.5, 3.5, -39.5, 3.5, -46.5)

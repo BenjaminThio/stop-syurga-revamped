@@ -1,0 +1,38 @@
+keys,en,zh,lzh,ms,ja
+ENCOUNTER_HINT_WALK,Press {up} key to move forward.,按“{up}”键向前移动。,按「{up}」鍵向前移動。,Tekan kekunci {up} untuk bergerak ke hadapan.,{up}キーを押して前に進んでください。
+ENCOUNTER_HINT_WALK_AND_LIGHT,"Press {up} key to move forward.
+Press {flashlight} key to switch on flashlight.","按“{up}”键向前移动。
+按“{flashlight}”键打开手电筒。","按「{up}」鍵向前移動。
+按「{flashlight}」鍵開啟手電筒。","Tekan kekunci {up} untuk bergerak ke hadapan.
+Tekan kekunci {flashlight} untuk menghidupkan lampu suluh.","{up}キーを押して前に進んでください。
+{flashlight}キーを押して懐中電灯を点灯してください。"
+ENCOUNTER_DISTANCE,{distance} m left,还剩{distance}米,剩餘{distance}尺,Masih ada {distance} m,{distance}メートル残っています
+ENCOUNTER_UNITS_PER_METRE,1,1,3.0303,1,1
+ENCOUNTER_VOICE_1,Hohoho... Look who's here!,哎哟。。。 瞧瞧是谁来啦？,哎哟。。。 瞧瞧是谁来矣？,Aiyoyo... Lihat siapa yang datang ni?,あらら... 誰が来たのを見てごらん？
+ENCOUNTER_VOICE_2,"To be honest, I didn't anticipate you going this far...",坦白说，我没预料到你会走到这么远。,諒真言，吾未預料尔能行至此般遠。,"Secara jujurnya, saya tidak menjangka kamu dapat pergi sejauh ini.",正直に言って、あなたがここまで進むとは予想していませんでした。
+ENCOUNTER_VOICE_3,"For such a long time, I've been eagerly awaiting this moment. Huahahaha...",我等这一刻，已经等了好久。哗哈哈哈。。。,吾候斯刻，已候久矣。哗哈哈哈。。。,Saya sudah menunggu momen ini begitu lama.,この瞬間をずっと待っていました...
+ENCOUNTER_WARNING_1,"Consider this your final warning. Take a few more steps, and there will be no turning back.",不要说我没警告你，再走多几步就没有回头路了。,以此为尔最后之警告。再行数步，当不复返矣。,"Anggap ini sebagai amaran terakhirmu. Teruskan beberapa langkah lagi, dan kamu akan tiada jalan kembali lagi.",これを最後の警告と考えなさい。もう少し進んだなら、引き返すことはできません。
+ENCOUNTER_WARNING_2,...,。。。,。。。,...,。。。
+ENCOUNTER_WARNING_3,If...,如果。。。,若。。。,Jika...,もし。。。
+ENCOUNTER_WARNING_4,If by chance you have any unfinished business...,如果说你现在还有未完成的事情。。。,若尔偶尚有未竟之事。。。,Jika kamu ada urusan yang belum selesai lagi...,もし、まだ終わっていない仕事があるなら。。。
+ENCOUNTER_WARNING_5,Please do what you must.,那就请你先完成了它们再回来也不迟。,是則請尔先辦畢其事再歸亦無晚矣。,Sila selesaikan urusan itu baru balik sini.,それらを先に終わらせてから戻ってきてください。
+ENCOUNTER_CONTINUE,Continue,继续,續,Teruskan,続ける
+ENCOUNTER_GO_BACK,Go Back,回去,歸返,Pulang,戻る
+ENCOUNTER_MONOLOGUE_1,"Oh, my dear, it feels like an eternity since we last crossed paths. Have you been pining for me?",哦，亲爱的，自从我们上一次也是最后一次的会面以来，就好像永恒，你是否想念我了呢？,哦，吾亲爱者，尔已逾时未交。尔犹怀吾乎？,"Oh, sayangku, rasanya seperti keabadian sejak kita terakhir bertemu. Adakah kamu merindui aku?",ああ、私の愛しい人よ、最後に出会ってから永遠のような気がします。私のことを懐かしんでいましたか？
+ENCOUNTER_MONOLOGUE_2,"What a lengthy trip it was, huh?",真是一个漫长的旅途啊。,真是個漫長之旅啊。,Perjalanan ini memang panjang.,本当に長い旅路だな。
+ENCOUNTER_MONOLOGUE_3,I'm sure it must have left you feeling worn out.,我想这一定把你累坏了吧？,吾意此必疲惫尔乎？,"Saya rasa ini pasti membuatmu letih, kan?",きっと君は疲れ果てているだろうね？
+ENCOUNTER_MONOLOGUE_4,...,。。。,。。。,...,。。。
+ENCOUNTER_MONOLOGUE_5,"I can't forget the way we fell in love, nor can I forget how we eventually broke up and ended up in this challenging situation...",我还是忘不掉当时的我们是如何醉入爱河，而到最后竟落得如此下场的。,吾猶忘弗去，當時吾輩如何陶醉於愛河之中，而結局竟至如此下場。,"Saya masih tidak boleh melupakan bagaimana kita saling mencintai, dan akhirnya berakhir dengan situasi mencabar macam ini.",今でも忘れられない、当時の僕たちがいかに愛の川に酔いしれ、そして最後はこんな結末になったのか。
+ENCOUNTER_MONOLOGUE_6,Remember this place?,还记得这里吗？,猶記此處否？,Masih ingat tempat ini?,この場所を覚えていますか？
+ENCOUNTER_MONOLOGUE_7,...,。。。,。。。,...,。。。
+ENCOUNTER_MONOLOGUE_8,......,。。。。。。,。。。。。。,......,。。。。。。
+ENCOUNTER_MONOLOGUE_9,It marks our first encounter...,这是我们第一次相遇的地方。,是吾等初次相遇之地。,Tempat ini ialah tempat yang kita pertama kali bertemu.,これは私たちが初めて出会った場所です。
+ENCOUNTER_MONOLOGUE_10,Those were beautiful times.,那些我们在一起的时光是多么的美好。,此起共处之光辉，堪称绝美。,Masa yang kita bersama adalah begitu indah.,一緒に過ごした時間は何と素晴らしかったことでしょう。
+ENCOUNTER_MONOLOGUE_11,"Regrettably, it cannot be undone.",可惜啊，一切都不能重来了。,惜哉，一切不能复返。,"Sayangnya, semuanya tidak dapat diulang lagi.",残念ですね、すべてをやり直すことはできません。
+ENCOUNTER_MONOLOGUE_12,It was your own hands that shattered it all.,一切的一切都是你一手造成。,一切的一切皆由尔所致。,Kau yang menyebabkan semuanya.,すべてはあなたによって引き起こされたものです。
+ENCOUNTER_MONOLOGUE_13,You are a liar and betrayer...,你这个骗子和叛徒。,尔此为诈者及叛徒也。,kau memang seorang penipu dan pengkhianat.,お前は詐欺師であり、裏切り者だ。
+ENCOUNTER_MONOLOGUE_14,You made promises with me of a better life and everlasting love...,你曾经答应过我你会给我更好的生活和永恒的爱。,尔曾答吾之誓，欲以更美好之生活与永恒之爱予吾。,Kau pernah berjanji dengan saya agar memberi kehidupan yang lebih baik dan cinta yang abadi kepada saya.,かつて、あなたは私により良い生活と永遠の愛を約束した。
+ENCOUNTER_MONOLOGUE_15,"But in the end, you repent...",但到最后，你出尔反尔。,然至终，尔食言了,"Tetapi pada akhirnya, kau melanggar janjimu.",しかし最後には、あなたは約束を破った。
+ENCOUNTER_MONOLOGUE_16,You ruined my entire life!!!,你毁掉我美好的人生！！！,尔毁吾之一生！！！,Kau telah menghancurkan seluruh kehidupan saya!!!,お前は俺の人生を台無しにした！！！
+ENCOUNTER_MONOLOGUE_17,and now...,所以现在。。。,是以今日...,Jadi sekarang...,だから今は。。。
+ENCOUNTER_MONOLOGUE_18,I will let you pay back by blood!!!,我要让你血债血偿！！！,吾欲使尔以己血偿还！！！,Saya ingin engkau membalas dengan darahmu!!!,お前に自らの血で償わせる！！！

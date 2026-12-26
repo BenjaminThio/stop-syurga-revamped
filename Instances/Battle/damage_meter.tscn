@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://d3rjqnhx7s6lm"]
+
+[ext_resource type="Texture2D" uid="uid://k6mjy64ufg4f" path="res://Sprites/Uncategorized/slider1.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://lvbwkockhrar" path="res://Sprites/Uncategorized/slider2.png" id="2"]
+[ext_resource type="Script" uid="uid://bd03csl3blwhb" path="res://Scripts/Battle/damage_meter.gd" id="3"]
+[ext_resource type="Texture2D" uid="uid://bhgacrms1n14i" path="res://Sprites/Uncategorized/damage_meter.png" id="4"]
+
+[sub_resource type="SpriteFrames" id="Frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2")
+}],
+"loop": true,
+"name": &"slider_flashing",
+"speed": 10.0
+}]
+
+[node name="DamageMeter" type="Node2D"]
+texture_filter = 1
+position = Vector2(576, 432)
+script = ExtResource("3")
+
+[node name="Background" type="Sprite2D" parent="."]
+scale = Vector2(1.33333, 1.32174)
+texture = ExtResource("4")
+
+[node name="Slider" type="AnimatedSprite2D" parent="."]
+position = Vector2(-366, 0)
+scale = Vector2(1.42857, 1.375)
+sprite_frames = SubResource("Frames")
+animation = &"slider_flashing"

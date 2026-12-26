@@ -1,0 +1,68 @@
+keys,en,zh,lzh,ms,ja
+ACTION_UP,up,上,上,atas,上
+ACTION_LEFT,left,左,左,kiri,左
+ACTION_DOWN,down,下,下,bawah,下
+ACTION_RIGHT,right,右,右,kanan,右
+ACTION_ACCEPT,confirm,确定,確定,memasti,確定する
+ACTION_CANCEL,cancel,取消,罷免,batal,キャンセルする
+ACTION_FLASHLIGHT,flashlight,手电筒,手炬,lampu suluh,懐中電灯
+ACTION_FULLSCREEN,fullscreen,全屏,滿屏,skrin penuh,フルスクリーン
+ACTION_QUIT,quit,退出,辍,Keluar,辞める
+ACTION_CHEAT,cheat,作弊,作弊,tipu,チート
+ACTION_JUMP,jump,跳,躍,lompat,跳ぶ
+UI_OR,or,或,或,atau,もしくは
+UI_FULL_STOP,.,。,。,.,…
+UI_QUITTING,QUITTING,退出中,辍中,KELUAR DARI PERMAINAN,ゲームを辞める
+UI_EXIT,Exit,退出,辍,Keluar,辞める
+UI_SETTINGS,Settings,设置,置,Tetapan,設定
+SETTINGS_LANGUAGE,Language,语言,語言,Bahasa,言語
+SETTINGS_LANGUAGE_NAME,English,华语,文言文,Melayu,にほんご
+SETTINGS_MASTER,Main,主音,主音,Utama,主要
+SETTINGS_BGM,Music,音乐,雅樂,Muzik,音楽
+SETTINGS_SFX,Sound,音效,音效,Efek,音效
+INSTRUCTION_TITLE,Instruction,指示,教示,Arahan,指示
+INSTRUCTION_CONFIRM,[{keys}] - Confirm,[{keys}] - 确定,[{keys}] - 確定,[{keys}] - Memasti,[{keys}] - 確定する
+INSTRUCTION_CANCEL,[{keys}] - Cancel,[{keys}] - 取消,[{keys}] - 罷免,[{keys}] - Batal,[{keys}] - キャンセルする
+INSTRUCTION_FULLSCREEN,[{keys}] - Fullscreen,[{keys}] - 全屏,[{keys}] - 滿屏,[{keys}] - Skrin penuh,[{keys}] - フルスクリーン
+INSTRUCTION_QUIT,[Hold {keys}] - Quit,[长按 {keys}] - 退出,[長按 {keys}] - 辍,[Tekan dan tahan {keys}] - Keluar,[{keys} を長押しする] - 辞める
+INSTRUCTION_HINT,"When HP is 0, you lose.",当你的生命值归零时，游戏结束。,當尔之生命值歸零時，遊戲終止。,"Apabila HP menjadi 0, Kamu kalah.",エイチピーがゼロになったら、ゲームオーバーです。
+INSTRUCTION_BEGIN,Begin Game,开始游戏,開始遊戲,Mulakan Permainan,ゲームを開始する
+LOGO_HINT,[Press {keys}],[按 {keys}],[按 {keys}],[Tekan {keys}],[{keys} 押してください]
+NAME_TITLE,Name yourself.,请给自己取个名字。,為自己命名。,Beri nama kepada diri anda.,自分に名前をつける。
+NAME_CONFIRM_TITLE,Is this name correct?,这个名字对吗？,此名是否正確？,Nama ini betulkah?,この名前は正しいですか？
+NAME_QUIT,Quit,退出,辍,Keluar,辞める
+NAME_DONE,Done,完成,畢,Selesai,完了
+NAME_NO,No,不是,否,Bukan,いいえ
+NAME_YES,Yes,是的,是,Ya,はい
+NAME_BACKSPACE,Backspace,退格键,復歸鍵,Tombol Kembali,バックスペース
+MENU_CONTINUE,Continue,继续游戏,续玩,Teruskan,ゲームを続ける
+MENU_RESET,Reset,重置,复位,Menetap Semula,リセットする
+MENU_SINGLE_ATTACK,Single Attack,单一攻击,獨一攻擊,Serangan Tunggal,単一攻撃
+MENU_LEADERBOARD,Leaderboard,排行榜,序列,Papan Kedudukan,ランキング
+MENU_CREDITS,Credits,制作人员名单,製作人員表,Kredit,クレジット
+STAT_LEVEL,LV {level},{level} 级,{level} 品,TAHAP {level},{level} レベル
+STAT_HP,HP,生命值,生命值,HP,エイチピー
+LOCATION_1_NAME,Void,虚空,虚无,Kosong,虚無
+LOCATION_1_DESCRIPTION,Darkness,黑暗,冥暗,Kegelapan,アンダーク
+SINGLE_ATTACK_TITLE,Please choose an attack.,请选择一种攻击方式。,擇一種攻擊之法。,Sila pilih satu kaedah serangan.,攻撃方法を選択してください。
+SINGLE_ATTACK_ENDLESS,Endless:,无尽：,無盡：,Tanpa Henti:,エンドレス：
+LEADERBOARD_TITLE,LEADERBOARD — HIGHEST EXP,排行榜 — 最高经验值,序列 — 至高經驗值,KEDUDUKAN — EXP TERTINGGI,ランキング — 最高経験値
+LEADERBOARD_EXP,EXP,经验值,經驗值,EXP,経験値
+LEADERBOARD_YOU,YOU,你,汝,ANDA,あなた
+LEADERBOARD_YOUR_RANK,YOUR RANK,你的排名,汝之位次,KEDUDUKAN ANDA,あなたの順位
+LEADERBOARD_NOT_SENT,not sent yet,尚未上传,猶未呈上,belum dihantar,まだ送信されていません
+LEADERBOARD_SENDING,sending...,上传中…,呈上中…,sedang dihantar...,送信中…
+LEADERBOARD_NOT_PLAYED,Win a battle to enter the ranking.,赢得一场战斗即可上榜。,勝一役，乃得列名。,Menangi satu pertempuran untuk disenaraikan.,戦いに勝つとランキングに載ります。
+LEADERBOARD_LOADING,Loading...,载入中…,方載…,Memuatkan...,読み込み中…
+LEADERBOARD_EMPTY,Nobody is here yet. Be the first!,还没有人上榜。来当第一名吧！,尚無一人。汝其爲首乎！,Belum ada sesiapa di sini. Jadilah yang pertama!,まだ誰もいません。一番乗りになろう！
+LEADERBOARD_LOAD_MORE,Load more,载入更多,復載之,Muat lagi,もっと読み込む
+LEADERBOARD_RETRY,Try again,重试,再試,Cuba lagi,もう一度試す
+LEADERBOARD_NO_CONNECTION,The leaderboard cannot be reached. Are you online?,无法连接排行榜。请检查网络。,序列不可達。網路通乎？,Papan kedudukan tidak dapat dicapai. Adakah anda dalam talian?,ランキングに接続できません。オンラインですか？
+LEADERBOARD_WRONG_KEY,The leaderboard does not accept this version of the game.,排行榜不接受此版本的游戏。,序列不納此版之戲。,Papan kedudukan tidak menerima versi permainan ini.,このバージョンのゲームはランキングに対応していません。
+LEADERBOARD_CLOSED,The leaderboard is closed at the moment.,排行榜目前已关闭。,序列今閉。,Papan kedudukan ditutup buat masa ini.,ランキングは現在閉鎖中です。
+LEADERBOARD_NOT_FOUND,This leaderboard does not exist any more.,此排行榜已不存在。,此序列已亡。,Papan kedudukan ini sudah tiada.,このランキングはもうありません。
+LEADERBOARD_TOO_MANY,Too many requests. Try again in {seconds} s.,请求过于频繁。请在 {seconds} 秒后重试。,請求過繁。{seconds} 秒後再試。,Terlalu banyak permintaan. Cuba lagi dalam {seconds} s.,リクエストが多すぎます。{seconds} 秒後にもう一度試してください。
+LEADERBOARD_SERVER_ERROR,The leaderboard has a problem. Try again later.,排行榜出现问题。请稍后重试。,序列有恙。請稍後再試。,Papan kedudukan mengalami masalah. Cuba lagi nanti.,ランキングに問題が発生しています。後でもう一度試してください。
+LEADERBOARD_HINT,[{accept}] - Refresh   [{cancel}] - Back,[{accept}] - 刷新   [{cancel}] - 返回,[{accept}] - 更新   [{cancel}] - 歸返,[{accept}] - Muat semula   [{cancel}] - Kembali,[{accept}] - 更新   [{cancel}] - 戻る
+UI_CLICK_TO_START,Click to start,点击开始,擊之以始,Klik untuk mula,クリックして開始
+UI_TAP_TO_START,Tap to start,轻触开始,觸之以始,Sentuh untuk mula,タップして開始

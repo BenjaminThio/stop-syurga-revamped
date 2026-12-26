@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://ucdwdplup2hp"
+
+[deps]
+
+files=["res://Locale/battle.en.translation", "res://Locale/battle.zh.translation", "res://Locale/battle.lzh.translation", "res://Locale/battle.ms.translation", "res://Locale/battle.ja.translation"]
+
+source_file="res://Locale/battle.csv"
+dest_files=["res://Locale/battle.en.translation", "res://Locale/battle.zh.translation", "res://Locale/battle.lzh.translation", "res://Locale/battle.ms.translation", "res://Locale/battle.ja.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

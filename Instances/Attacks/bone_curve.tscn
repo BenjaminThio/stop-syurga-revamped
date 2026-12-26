@@ -1,0 +1,387 @@
+[gd_scene format=3 uid="uid://dycsbttr5vkb5"]
+
+[ext_resource type="PackedScene" uid="uid://dffbgyqo4y526" path="res://Instances/Projectiles/bone.tscn" id="1_aj35c"]
+
+[sub_resource type="Animation" id="Animation_lhkxk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AttackGroup1:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-552, 48)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Diaphysis1:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-144, -40)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Diaphysis2:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(144, -40)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Diaphysis3:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-144, 60)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Diaphysis4:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(144, 60)]
+}
+
+[sub_resource type="Animation" id="Animation_ec63c"]
+resource_name = "attack"
+length = 23.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AttackGroup1:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 9.5, 19.5, 23),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-552, 48), Vector2(552, 48), Vector2(-552, 48), Vector2(-552, 48)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Diaphysis1:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 7, 10, 14.6, 20, 22, 23),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-144, -40), Vector2(-32, -40), Vector2(-144, -40), Vector2(-24, -40), Vector2(144, -40), Vector2(-64, -40), Vector2(-144, -40)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Diaphysis2:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 2.5, 5, 9, 14.6, 16.5, 19, 20, 22, 23),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(144, -40), Vector2(144, -40), Vector2(72, -40), Vector2(144, -40), Vector2(64, -40), Vector2(-64, -40), Vector2(-144, -40), Vector2(-144, -40), Vector2(64, -40), Vector2(144, -40)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Diaphysis3:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 21, 23),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-144, 60), Vector2(-144, 60), Vector2(144, 60)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Diaphysis4:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 21, 23),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(144, 60), Vector2(144, 60), Vector2(-144, 60)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_j53kr"]
+_data = {
+"RESET": SubResource("Animation_lhkxk"),
+"attack": SubResource("Animation_ec63c")
+}
+
+[node name="Attack1" type="Node2D"]
+position = Vector2(136, 96)
+
+[node name="AttackGroup1" type="Node2D" parent="."]
+position = Vector2(-552, 48)
+metadata/_edit_group_ = true
+
+[node name="AttackSubgroup1" type="Node2D" parent="AttackGroup1"]
+position = Vector2(304, 0)
+
+[node name="Diaphysis1" parent="AttackGroup1/AttackSubgroup1" instance=ExtResource("1_aj35c")]
+position = Vector2(-104, 26.5)
+length = 11.0
+width = 8.0
+
+[node name="Diaphysis2" parent="AttackGroup1/AttackSubgroup1" instance=ExtResource("1_aj35c")]
+position = Vector2(-88, 20)
+length = 24.0
+width = 8.0
+
+[node name="Diaphysis3" parent="AttackGroup1/AttackSubgroup1" instance=ExtResource("1_aj35c")]
+position = Vector2(-72, 16)
+length = 32.0
+width = 8.0
+
+[node name="Diaphysis4" parent="AttackGroup1/AttackSubgroup1" instance=ExtResource("1_aj35c")]
+position = Vector2(-56, 12)
+length = 40.0
+width = 8.0
+
+[node name="Diaphysis5" parent="AttackGroup1/AttackSubgroup1" instance=ExtResource("1_aj35c")]
+position = Vector2(-40, 8)
+length = 48.0
+width = 8.0
+
+[node name="Diaphysis6" parent="AttackGroup1/AttackSubgroup1" instance=ExtResource("1_aj35c")]
+position = Vector2(-24, 4)
+length = 56.0
+width = 8.0
+
+[node name="Diaphysis7" parent="AttackGroup1/AttackSubgroup1" instance=ExtResource("1_aj35c")]
+position = Vector2(-7.99997, 0)
+length = 64.0
+width = 8.0
+
+[node name="Diaphysis8" parent="AttackGroup1/AttackSubgroup1" instance=ExtResource("1_aj35c")]
+position = Vector2(8.00003, 0)
+length = 64.0
+width = 8.0
+
+[node name="Diaphysis9" parent="AttackGroup1/AttackSubgroup1" instance=ExtResource("1_aj35c")]
+position = Vector2(24, 4)
+length = 56.0
+width = 8.0
+
+[node name="Diaphysis10" parent="AttackGroup1/AttackSubgroup1" instance=ExtResource("1_aj35c")]
+position = Vector2(40, 7.99997)
+length = 48.0
+width = 8.0
+
+[node name="Diaphysis11" parent="AttackGroup1/AttackSubgroup1" instance=ExtResource("1_aj35c")]
+position = Vector2(56, 12)
+length = 40.0
+width = 8.0
+
+[node name="Diaphysis12" parent="AttackGroup1/AttackSubgroup1" instance=ExtResource("1_aj35c")]
+position = Vector2(72, 16)
+length = 32.0
+width = 8.0
+
+[node name="Diaphysis13" parent="AttackGroup1/AttackSubgroup1" instance=ExtResource("1_aj35c")]
+position = Vector2(88, 20)
+length = 24.0
+width = 8.0
+
+[node name="Diaphysis14" parent="AttackGroup1/AttackSubgroup1" instance=ExtResource("1_aj35c")]
+position = Vector2(104, 26.5)
+length = 11.0
+width = 8.0
+
+[node name="AttackSubgroup2" type="Node2D" parent="AttackGroup1"]
+
+[node name="Diaphysis1" parent="AttackGroup1/AttackSubgroup2" instance=ExtResource("1_aj35c")]
+position = Vector2(-104, 26.5)
+length = 11.0
+width = 8.0
+
+[node name="Diaphysis2" parent="AttackGroup1/AttackSubgroup2" instance=ExtResource("1_aj35c")]
+position = Vector2(-88, 20)
+length = 24.0
+width = 8.0
+
+[node name="Diaphysis3" parent="AttackGroup1/AttackSubgroup2" instance=ExtResource("1_aj35c")]
+position = Vector2(-72, 16)
+length = 32.0
+width = 8.0
+
+[node name="Diaphysis4" parent="AttackGroup1/AttackSubgroup2" instance=ExtResource("1_aj35c")]
+position = Vector2(-56, 12)
+length = 40.0
+width = 8.0
+
+[node name="Diaphysis5" parent="AttackGroup1/AttackSubgroup2" instance=ExtResource("1_aj35c")]
+position = Vector2(-40, 8)
+length = 48.0
+width = 8.0
+
+[node name="Diaphysis6" parent="AttackGroup1/AttackSubgroup2" instance=ExtResource("1_aj35c")]
+position = Vector2(-24, 4)
+length = 56.0
+width = 8.0
+
+[node name="Diaphysis7" parent="AttackGroup1/AttackSubgroup2" instance=ExtResource("1_aj35c")]
+position = Vector2(-7.99997, 0)
+length = 64.0
+width = 8.0
+
+[node name="Diaphysis8" parent="AttackGroup1/AttackSubgroup2" instance=ExtResource("1_aj35c")]
+position = Vector2(8.00003, 0)
+length = 64.0
+width = 8.0
+
+[node name="Diaphysis9" parent="AttackGroup1/AttackSubgroup2" instance=ExtResource("1_aj35c")]
+position = Vector2(24, 4)
+length = 56.0
+width = 8.0
+
+[node name="Diaphysis10" parent="AttackGroup1/AttackSubgroup2" instance=ExtResource("1_aj35c")]
+position = Vector2(40, 7.99997)
+length = 48.0
+width = 8.0
+
+[node name="Diaphysis11" parent="AttackGroup1/AttackSubgroup2" instance=ExtResource("1_aj35c")]
+position = Vector2(56, 12)
+length = 40.0
+width = 8.0
+
+[node name="Diaphysis12" parent="AttackGroup1/AttackSubgroup2" instance=ExtResource("1_aj35c")]
+position = Vector2(72, 16)
+length = 32.0
+width = 8.0
+
+[node name="Diaphysis13" parent="AttackGroup1/AttackSubgroup2" instance=ExtResource("1_aj35c")]
+position = Vector2(88, 20)
+length = 24.0
+width = 8.0
+
+[node name="Diaphysis14" parent="AttackGroup1/AttackSubgroup2" instance=ExtResource("1_aj35c")]
+position = Vector2(104, 26.5)
+length = 11.0
+width = 8.0
+
+[node name="AttackSubgroup3" type="Node2D" parent="AttackGroup1"]
+position = Vector2(-304, 0)
+
+[node name="Diaphysis1" parent="AttackGroup1/AttackSubgroup3" instance=ExtResource("1_aj35c")]
+position = Vector2(-104, 26.5)
+length = 11.0
+width = 8.0
+
+[node name="Diaphysis2" parent="AttackGroup1/AttackSubgroup3" instance=ExtResource("1_aj35c")]
+position = Vector2(-88, 20)
+length = 24.0
+width = 8.0
+
+[node name="Diaphysis3" parent="AttackGroup1/AttackSubgroup3" instance=ExtResource("1_aj35c")]
+position = Vector2(-72, 16)
+length = 32.0
+width = 8.0
+
+[node name="Diaphysis4" parent="AttackGroup1/AttackSubgroup3" instance=ExtResource("1_aj35c")]
+position = Vector2(-56, 12)
+length = 40.0
+width = 8.0
+
+[node name="Diaphysis5" parent="AttackGroup1/AttackSubgroup3" instance=ExtResource("1_aj35c")]
+position = Vector2(-40, 8)
+length = 48.0
+width = 8.0
+
+[node name="Diaphysis6" parent="AttackGroup1/AttackSubgroup3" instance=ExtResource("1_aj35c")]
+position = Vector2(-24, 4)
+length = 56.0
+width = 8.0
+
+[node name="Diaphysis7" parent="AttackGroup1/AttackSubgroup3" instance=ExtResource("1_aj35c")]
+position = Vector2(-7.99997, 0)
+length = 64.0
+width = 8.0
+
+[node name="Diaphysis8" parent="AttackGroup1/AttackSubgroup3" instance=ExtResource("1_aj35c")]
+position = Vector2(8.00003, 0)
+length = 64.0
+width = 8.0
+
+[node name="Diaphysis9" parent="AttackGroup1/AttackSubgroup3" instance=ExtResource("1_aj35c")]
+position = Vector2(24, 4)
+length = 56.0
+width = 8.0
+
+[node name="Diaphysis10" parent="AttackGroup1/AttackSubgroup3" instance=ExtResource("1_aj35c")]
+position = Vector2(40, 7.99997)
+length = 48.0
+width = 8.0
+
+[node name="Diaphysis11" parent="AttackGroup1/AttackSubgroup3" instance=ExtResource("1_aj35c")]
+position = Vector2(56, 12)
+length = 40.0
+width = 8.0
+
+[node name="Diaphysis12" parent="AttackGroup1/AttackSubgroup3" instance=ExtResource("1_aj35c")]
+position = Vector2(72, 16)
+length = 32.0
+width = 8.0
+
+[node name="Diaphysis13" parent="AttackGroup1/AttackSubgroup3" instance=ExtResource("1_aj35c")]
+position = Vector2(88, 20)
+length = 24.0
+width = 8.0
+
+[node name="Diaphysis14" parent="AttackGroup1/AttackSubgroup3" instance=ExtResource("1_aj35c")]
+position = Vector2(104, 26.5)
+length = 11.0
+width = 8.0
+
+[node name="Diaphysis1" parent="." instance=ExtResource("1_aj35c")]
+position = Vector2(-144, -40)
+length = 80.0
+width = 7.0
+
+[node name="Diaphysis2" parent="." instance=ExtResource("1_aj35c")]
+position = Vector2(144, -40)
+length = 80.0
+width = 7.0
+
+[node name="Diaphysis3" parent="." instance=ExtResource("1_aj35c")]
+position = Vector2(-144, 60)
+length = 36.0
+width = 7.0
+
+[node name="Diaphysis4" parent="." instance=ExtResource("1_aj35c")]
+position = Vector2(144, 60)
+length = 36.0
+width = 7.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_j53kr")
+}
+callback_mode_process = 0

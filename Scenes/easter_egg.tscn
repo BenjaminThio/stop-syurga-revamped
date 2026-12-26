@@ -1,11 +1,11 @@
-[gd_scene load_steps=58 format=3 uid="uid://cbc26tjeiim0t"]
+[gd_scene load_steps=56 format=3 uid="uid://17isfypmvibb"]
 
 [ext_resource type="Script" path="res://EasterEgg/Scripts/easter_egg_player.gd" id="1_eb77k"]
-[ext_resource type="Script" path="res://Scripts/museum.gd" id="1_kyqjd"]
+[ext_resource type="Script" path="res://EasterEgg/Scripts/museum.gd" id="1_kyqjd"]
+[ext_resource type="Environment" uid="uid://bhn1jr0ifm6w4" path="res://Scenes/post_processing.tres" id="2_ldq3x"]
 [ext_resource type="Texture2D" uid="uid://cub200238f6aq" path="res://Sprites/crosshair.png" id="2_o6lgf"]
 [ext_resource type="Texture2D" uid="uid://d0u88pl8jw8et" path="res://Sprites/EasterEgg/stroke2.jpg" id="3_lukka"]
 [ext_resource type="Texture2D" uid="uid://bkxmbuooeetf2" path="res://Sprites/EasterEgg/hmm.jpg" id="4_aq5eo"]
-[ext_resource type="LightmapGIData" uid="uid://5ssbfdo48rkb" path="res://EasterEgg/Lightmaps/easter_egg.lmbake" id="5_cm4ix"]
 [ext_resource type="Texture2D" uid="uid://dw4kf0mwspnws" path="res://Sprites/EasterEgg/kimochi.jpg" id="5_ebijc"]
 [ext_resource type="Texture2D" uid="uid://7s1xrbcficqn" path="res://Sprites/EasterEgg/stand_proud.jpg" id="6_0clp3"]
 [ext_resource type="Texture2D" uid="uid://bjn88laf1ypcp" path="res://Sprites/EasterEgg/stroke.jpg" id="7_whi7x"]
@@ -22,23 +22,6 @@
 [ext_resource type="Texture2D" uid="uid://d35y2unh0708j" path="res://Sprites/EasterEgg/emergency.png" id="18_ke6y3"]
 [ext_resource type="Texture2D" uid="uid://dc1l8bm5wsu7l" path="res://Sprites/EasterEgg/statue.png" id="18_oosyt"]
 [ext_resource type="AudioStream" uid="uid://bi2y55qk1hbth" path="res://Musics/mus_museum.ogg" id="22_bpr5d"]
-
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_31k8e"]
-sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
-ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
-
-[sub_resource type="Sky" id="Sky_juhhv"]
-sky_material = SubResource("ProceduralSkyMaterial_31k8e")
-
-[sub_resource type="Environment" id="Environment_s7tk8"]
-background_mode = 2
-sky = SubResource("Sky_juhhv")
-tonemap_mode = 2
-ssil_enabled = true
-glow_enabled = true
-glow_intensity = 8.0
-glow_strength = 1.1
-fog_enabled = true
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_sloml"]
 
@@ -313,15 +296,18 @@ data = PackedVector3Array(-0.6, -0.275, 1.0025, -0.6, 0.4575, -1.0025, -0.6, 0.4
 
 [node name="Museum" type="Node3D"]
 script = ExtResource("1_kyqjd")
+music = ExtResource("22_bpr5d")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_s7tk8")
+environment = ExtResource("2_ldq3x")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+light_energy = 0.5
 shadow_enabled = true
 
-[node name="Player" type="CharacterBody3D" parent="." groups=["player"]]
+[node name="Player" type="CharacterBody3D" parent="."]
+physics_interpolation_mode = 1
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, -3)
 script = ExtResource("1_eb77k")
 
@@ -335,6 +321,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("CapsuleShape3D_d8asj")
 
 [node name="Head" type="Node3D" parent="Player"]
+physics_interpolation_mode = 2
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0.8, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Player/Head"]
@@ -344,6 +331,8 @@ transform = Transform3D(-4.15258e-09, 0, -0.095, 0, 0.095, 0, 0.095, 0, -4.15258
 transparency = 0.3
 gi_lightmap_scale = 1
 flip_h = true
+modulate = Color(0.666667, 0.666667, 0.666667, 1)
+alpha_cut = 2
 texture = ExtResource("3_lukka")
 
 [node name="Sprite3D4" type="Sprite3D" parent="."]
@@ -351,6 +340,8 @@ transform = Transform3D(-6.16331e-09, 0, -0.141, 0, 0.141, 0, 0.141, 0, -6.16331
 transparency = 0.3
 gi_lightmap_scale = 1
 flip_h = true
+modulate = Color(0.666667, 0.666667, 0.666667, 1)
+alpha_cut = 2
 texture = ExtResource("4_aq5eo")
 
 [node name="Sprite3D5" type="Sprite3D" parent="."]
@@ -358,6 +349,8 @@ transform = Transform3D(-4.15258e-09, 0, -0.095, 0, 0.095, 0, 0.095, 0, -4.15258
 transparency = 0.3
 gi_lightmap_scale = 1
 flip_h = true
+modulate = Color(0.666667, 0.666667, 0.666667, 1)
+alpha_cut = 2
 texture = ExtResource("5_ebijc")
 
 [node name="Sprite3D6" type="Sprite3D" parent="."]
@@ -365,6 +358,8 @@ transform = Transform3D(-6.33815e-09, 0, -0.145, 0, 0.145, 0, 0.145, 0, -6.33815
 transparency = 0.3
 gi_lightmap_scale = 1
 flip_h = true
+modulate = Color(0.666667, 0.666667, 0.666667, 1)
+alpha_cut = 2
 texture = ExtResource("6_0clp3")
 
 [node name="Sprite3D7" type="Sprite3D" parent="."]
@@ -372,6 +367,8 @@ transform = Transform3D(-5.24537e-09, 0, -0.12, 0, 0.12, 0, 0.12, 0, -5.24537e-0
 transparency = 0.3
 gi_lightmap_scale = 1
 flip_h = true
+modulate = Color(0.666667, 0.666667, 0.666667, 1)
+alpha_cut = 2
 texture = ExtResource("7_whi7x")
 
 [node name="Sprite3D2" type="Sprite3D" parent="."]
@@ -379,6 +376,8 @@ transform = Transform3D(-6.16331e-09, 0, -0.141, 0, 0.141, 0, 0.141, 0, -6.16331
 transparency = 0.3
 gi_lightmap_scale = 1
 flip_h = true
+modulate = Color(0.666667, 0.666667, 0.666667, 1)
+alpha_cut = 2
 texture = ExtResource("8_mw6y8")
 
 [node name="Sprite3D3" type="Sprite3D" parent="."]
@@ -386,48 +385,64 @@ transform = Transform3D(-4.15258e-09, 0, -0.095, 0, 0.095, 0, 0.095, 0, -4.15258
 transparency = 0.3
 gi_lightmap_scale = 1
 flip_h = true
+modulate = Color(0.666667, 0.666667, 0.666667, 1)
+alpha_cut = 2
 texture = ExtResource("9_1chkr")
 
 [node name="Sprite3D8" type="Sprite3D" parent="."]
 transform = Transform3D(-6.33815e-09, 0, -0.145, 0, 0.145, 0, 0.145, 0, -6.33815e-09, 1.85644, -0.178575, -2.93087)
 transparency = 0.3
 gi_lightmap_scale = 1
+modulate = Color(0.666667, 0.666667, 0.666667, 1)
+alpha_cut = 2
 texture = ExtResource("10_mwe6m")
 
 [node name="Sprite3D9" type="Sprite3D" parent="."]
 transform = Transform3D(-4.89568e-09, 0, -0.112, 0, 0.112, 0, 0.112, 0, -4.89568e-09, 1.85644, -0.183683, -1.95679)
 transparency = 0.3
 gi_lightmap_scale = 1
+modulate = Color(0.666667, 0.666667, 0.666667, 1)
+alpha_cut = 2
 texture = ExtResource("11_2gj0g")
 
 [node name="Sprite3D10" type="Sprite3D" parent="."]
 transform = Transform3D(-6.99382e-09, 0, -0.16, 0, 0.16, 0, 0.16, 0, -6.99382e-09, 1.85644, -0.184454, -0.977507)
 transparency = 0.3
 gi_lightmap_scale = 1
+modulate = Color(0.666667, 0.666667, 0.666667, 1)
+alpha_cut = 2
 texture = ExtResource("12_l7k4q")
 
 [node name="Sprite3D11" type="Sprite3D" parent="."]
 transform = Transform3D(-6.513e-09, 0, -0.149, 0, 0.149, 0, 0.149, 0, -6.513e-09, 1.85644, -0.199777, -0.00443)
 transparency = 0.3
 gi_lightmap_scale = 1
+modulate = Color(0.666667, 0.666667, 0.666667, 1)
+alpha_cut = 2
 texture = ExtResource("13_1sqmx")
 
 [node name="Sprite3D12" type="Sprite3D" parent="."]
 transform = Transform3D(-7.2998e-09, 0, -0.167, 0, 0.167, 0, 0.167, 0, -7.2998e-09, 1.85644, -0.188164, 0.970053)
 transparency = 0.3
 gi_lightmap_scale = 1
+modulate = Color(0.666667, 0.666667, 0.666667, 1)
+alpha_cut = 2
 texture = ExtResource("14_kyrc4")
 
 [node name="Sprite3D13" type="Sprite3D" parent="."]
 transform = Transform3D(-3.97774e-09, 0, -0.091, 0, 0.091, 0, 0.091, 0, -3.97774e-09, 1.85644, -0.188164, 1.9472)
 transparency = 0.3
 gi_lightmap_scale = 1
+modulate = Color(0.666667, 0.666667, 0.666667, 1)
+alpha_cut = 2
 texture = ExtResource("15_xohfi")
 
 [node name="Sprite3D14" type="Sprite3D" parent="."]
 transform = Transform3D(-4.02145e-09, 0, -0.092, 0, 0.092, 0, 0.092, 0, -4.02145e-09, 1.85644, -0.188164, 2.93009)
 transparency = 0.3
 gi_lightmap_scale = 1
+modulate = Color(0.666667, 0.666667, 0.666667, 1)
+alpha_cut = 2
 texture = ExtResource("16_bmwqu")
 
 [node name="Sprite3D15" type="Sprite3D" parent="."]
@@ -435,18 +450,24 @@ transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0.00789297, -0.0478266,
 transparency = 0.3
 gi_lightmap_scale = 1
 flip_h = true
+modulate = Color(0.666667, 0.666667, 0.666667, 1)
+alpha_cut = 2
 texture = ExtResource("17_aa38x")
 
 [node name="Sprite3D16" type="Sprite3D" parent="."]
 transform = Transform3D(0.13, 0, 0, 0, 0.13, 0, 0, 0, 0.13, 0.00104791, 0.640288, -3.47932)
 transparency = 0.3
 gi_lightmap_scale = 1
+modulate = Color(0.666667, 0.666667, 0.666667, 1)
+alpha_cut = 2
 texture = ExtResource("18_ke6y3")
 
 [node name="Statue" type="Sprite3D" parent="."]
 transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, -0.0429393, 0.263942, -0.00342095)
 gi_lightmap_scale = 1
 flip_h = true
+shaded = true
+alpha_cut = 2
 texture = ExtResource("18_oosyt")
 
 [node name="Teleporter" type="Area3D" parent="."]
@@ -466,8 +487,17 @@ texture = ExtResource("2_o6lgf")
 [node name="Light" type="OmniLight3D" parent="musuem"]
 transform = Transform3D(-0.290865, -0.771101, 0.566393, -0.055189, 0.604525, 0.794672, -0.955171, 0.199883, -0.218391, 4.07625, 5.90386, -1.00545)
 light_color = Color(1, 0.85, 0.7, 1)
+light_energy = 0.3
 shadow_enabled = true
 omni_range = 4096.0
+
+[node name="Light2" type="OmniLight3D" parent="musuem"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0034756, 0.637595, -3.36897)
+light_color = Color(0.8, 0.92, 1, 1)
+light_energy = 0.05
+shadow_enabled = true
+shadow_bias = 0.0
+shadow_reverse_cull_face = true
 
 [node name="Camera" type="Camera3D" parent="musuem"]
 transform = Transform3D(0.685921, -0.324013, 0.651558, -1.49012e-08, 0.895396, 0.445271, -0.727676, -0.305421, 0.61417, 7.35889, 4.95831, 6.92579)
@@ -554,14 +584,4 @@ skeleton = NodePath("")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="musuem/OuterWall/StaticBody3D"]
 shape = SubResource("ConcavePolygonShape3D_4juiu")
 
-[node name="LightmapGI" type="LightmapGI" parent="musuem"]
-quality = 3
-bounces = 6
-light_data = ExtResource("5_cm4ix")
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("22_bpr5d")
-autoplay = true
-bus = &"bgm"
-
-[connection signal="body_entered" from="Teleporter" to="." method="_on_body_entered_teleporter"]
+[connection signal="body_entered" from="Teleporter" to="." method="_on_teleporter_body_entered"]

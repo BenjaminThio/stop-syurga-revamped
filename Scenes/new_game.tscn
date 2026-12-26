@@ -1,12 +1,25 @@
-[gd_scene load_steps=3 format=3 uid="uid://cio34321so227"]
+[gd_scene format=3 uid="uid://cio34321so227"]
 
-[ext_resource type="Script" path="res://Scripts/new_game.gd" id="1_3ny5e"]
-[ext_resource type="AudioStream" uid="uid://dncsfxw5eanbi" path="res://Musics/mus_start_menu.ogg" id="3_2f1y6"]
+[ext_resource type="Script" uid="uid://7metmv3o5we3" path="res://Scripts/Menus/new_game.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://uogxu3jrxnnr" path="res://Instances/instruction.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://cw3ic1ov1emrr" path="res://Instances/name.tscn" id="3"]
 
-[node name="NewGame" type="Node2D"]
-script = ExtResource("1_3ny5e")
+[node name="NewGame" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+script = ExtResource("1")
 
-[node name="BackgroundMusic" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("3_2f1y6")
-autoplay = true
-bus = &"bgm"
+[node name="Instruction" parent="." instance=ExtResource("2")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="NameEntry" parent="." instance=ExtResource("3")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[connection signal="begin_chosen" from="Instruction" to="." method="_show_name_entry"]
+[connection signal="settings_chosen" from="Instruction" to="." method="_on_settings_chosen"]
+[connection signal="cancelled" from="NameEntry" to="." method="_on_name_cancelled"]
+[connection signal="confirmed" from="NameEntry" to="." method="_on_name_confirmed"]

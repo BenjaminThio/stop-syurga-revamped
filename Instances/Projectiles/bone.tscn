@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dffbgyqo4y526"]
+
+[ext_resource type="Script" uid="uid://dohwgkqj8r721" path="res://Scripts/Battle/Projectiles/bone.gd" id="1"]
+
+[node name="Bone" type="Area2D"]
+texture_filter = 1
+script = ExtResource("1")

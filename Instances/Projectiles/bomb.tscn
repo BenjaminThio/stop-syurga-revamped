@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://bqd4mxt7oc3qi"]
+
+[ext_resource type="Texture2D" uid="uid://bi5je62dcxpy8" path="res://Sprites/bomb.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://bg271212v325l" path="res://Sprites/prebomb.png" id="2"]
+[ext_resource type="Script" uid="uid://dor8u215g5fmj" path="res://Scripts/Battle/Projectiles/bomb.gd" id="3"]
+[ext_resource type="Script" uid="uid://blqasn8dvnsjl" path="res://Scripts/Battle/hit_box.gd" id="4"]
+
+[sub_resource type="SpriteFrames" id="Frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="Body"]
+radius = 16.0
+
+[sub_resource type="RectangleShape2D" id="Horizontal"]
+size = Vector2(2304, 12)
+
+[sub_resource type="RectangleShape2D" id="Vertical"]
+size = Vector2(12, 1296)
+
+[node name="Bomb" type="Area2D"]
+texture_filter = 1
+script = ExtResource("3")
+stops_bullets = true
+
+[node name="Lasers" type="Area2D" parent="."]
+position = Vector2(0, 5)
+script = ExtResource("4")
+damage_multiplier = 3
+hurts = false
+
+[node name="Horizontal" type="ColorRect" parent="Lasers"]
+offset_left = -1152.0
+offset_top = -6.0
+offset_right = 1152.0
+offset_bottom = 6.0
+mouse_filter = 2
+
+[node name="Vertical" type="ColorRect" parent="Lasers"]
+offset_left = -6.0
+offset_top = -648.0
+offset_right = 6.0
+offset_bottom = 648.0
+mouse_filter = 2
+
+[node name="HorizontalShape" type="CollisionShape2D" parent="Lasers"]
+shape = SubResource("Horizontal")
+
+[node name="VerticalShape" type="CollisionShape2D" parent="Lasers"]
+shape = SubResource("Vertical")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("Frames")
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+position = Vector2(0, 4)
+shape = SubResource("Body")

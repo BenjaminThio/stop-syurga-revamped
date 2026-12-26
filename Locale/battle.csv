@@ -1,0 +1,66 @@
+keys,en,zh,lzh,ms,ja
+VILLAIN_NAME,Yi Fan,奕凡,奕凡,Yi Fen,エキファン
+BATTLE_IDLE_1,The air is filled with the essence of freedom.,空气中弥漫着自由的气息。,乾坤之中充溢着自由之气。,Udara dipenuhi dengan semangat kebebasan.,空気は自由の息吹で満ちている。
+BATTLE_OPENING_1,You're gonna have to try a little harder than THAT!,看来你需要加把劲才行！,瞻以尔需努力更甚！,Nampaknya kamu perlu lebih berusaha daripada ITU!,それじゃあもっと頑張らないと！
+ACT_CHECK,Check,检查,察视,Menyemak,チェックする
+ACT_GREET,Greet,打招呼,问好,Menyapa,挨拶
+ACT_EXPLAIN,Explain,解释,釋明,Menjelas,説明する
+ACT_TEASE,Tease,嘲笑,譏笑,Mentertawakan,あざ笑う
+ACT_HUG,Hug,拥抱,擁抱,Memeluk,抱擁する
+ACT_CHANGE_MUSIC,Change Music,更换音乐,換曲,Menukar Musik,音楽を変更する
+MERCY_SPARE,Spare,饶恕,寬恕,Mengampuni,許す
+MERCY_FLEE,Flee,逃离,脱离,Melarikan Diri,逃げる
+CHECK_1,{name} {attack} ATK {defense} DEF,{name}{attack}点攻击力{defense}点防御力,{name}{attack}点攻击力{defense}点防御力,{name} {attack} ATK {defense} DEF,{name}{attack}ポイントの攻撃力{defense}ポイントの防御力
+CHECK_2,You can sense the fury embedded within his smile.,你可以感受到他微笑中蕴含的愤怒。,尔能觉其微笑之中所藏之怒。,Kamu dapat merasai kemarahan yang tersirat dalam senyumannya.,彼の微笑みに怒りを感じることができる。
+GREET_FIRST_1,You greet {name} awkwardly...,你尴尬地向{name}打招呼。。。,尔尴尬地向{name}问好。。。,Kamu menyapa dengan {name} secara kekok...,あなたは彼にぎこちなく挨拶する。。。
+GREET_FIRST_2,He thought that you were deliberately provoking him.,他以为你在刻意激怒他。,彼以为尔欲挑逗之。,Dia ingat kamu sedang menghasutnya dengan sengaja.,彼はあなたが彼を意図的に刺激しようとしていると思った。
+GREET_FIRST_3,{name}'s ATTACK increased by 2!,{name}的攻击力增加了2点!,{name}之攻击力增加二点!,ATK {name} meningkat sebanyak 2!,{name}の攻撃力が2上昇しました！
+GREET_AGAIN,You greet {name} again...,你再次向{name}打招呼。。。,尔复次向{name}问好。。。,Kamu bertegur sapa dengan {name} sekali lagi...,あなたは再び{name}に挨拶する。。。
+GREET_IGNORED,"He ignores you, and nothing happens...",他不鸟你，什么事都没有发生。。。,彼忽尔尔者，无有所成。。。,"Dia tidak peduli kamu, dan tiada apa-apa yang berlaku.",彼はあなたを無視し、何も起こりません。。。
+GREET_PUZZLED,He started feeling puzzled by your actions.,他开始对你的迷惑行为感到莫名其妙。,彼始以尔之动作感困惑。,Dia mula berasa bingung dengan tindakanmu.,彼は君の行動に困惑し始めた。
+EXPLAIN_1,You try to explain the reasons for what you did to {name} in the past...,你试着为你以前的所作所为做出解释。。。,尔欲解释尔何故在往昔以斯种为之。。。,Kamu cuba menerangkan mengapa kamu melakukan hal itu kepadanya pada masa lalu...,過去の彼に対してそれをなぜしたのか説明しようとする。。。
+EXPLAIN_2,{name} just don't give it a fuck!,{name}没有要鸟你的意思。,{name}無視尔！,{name} tidak peduli kamu!,{name}はお前を無視する！
+TEASE_1,You tease {name} for being a gay...,你嘲笑{name}是个同性恋。。。,尔譏笑{name}為一同性恋者。。。,Kamu mentertawakan {name} sebagai seorang homoseksual...,君は{name}をゲイと嘲笑する。。。
+TEASE_2,A wave of unpleasant memories from the past floods back.,过去一连串不开心的回忆涌上心头。,往昔之不愉快事悉复涌心头。,Kenangan yang sedih dari masa lepas membanjiri fikirannya.,過去の不愉快な思い出が甦ってきて、心に押し寄せる。
+TEASE_3,{name}'s ATTACK increased by 7!,{name}的攻击力增加了7点!,{name}之攻击力增加七点!,ATK {name} meningkat sebanyak 7!,{name}の攻撃力が7上昇しました！
+HUG_1,You hug {name} at the wrong time...,你在错的时间拥抱{name}。。。,君于不当之时拥抱了{name}。。。,Kamu memeluk {name} pada waktu yang salah...,君は間違った時に{name}を抱きしめた。。。
+HUG_2,The developer of this game expresses that he doesn't know how to continue bullshitting already...,本游戏的开发者表示他编不下去了。。。,斯游戏之开发者表明已编无由可逐是剧情之陋矣。。。,Pengaturcaraan permainan ini mengatakan bahawa dia tak tahu macam mana teruskan penulisan ceritanya yang tahi...,このゲームの開発者は、もうこのくそつまらないストーリーをどう続ければいいのかわからないと述べています。。。
+HUG_REPLY_1,WTF? Are you kidding me?,什么鬼？你在跟我开什么国际玩笑？,何耶？尔竟敢戏弄吾？,Apa? Adakah kamu sedang bergurau dengan saya?,何だって？冗談で私をからかっているのか？
+DEFEATED_1,Ha...Ha...Ha...,哈。。。哈。。。哈。。。,哈。。。哈。。。哈。。。,Ha...Ha...Ha...,ハハ。。。ハハ。。。ハハ。。。
+DEFEATED_2,"It seems that you really hate me that much, huh?",看来你真的很恨我，对吧？,观尔实尔甚憎吾，是乎？,"Nampaknya kamu sangat benci akan saya, kan?",どうやら本当に私のことを嫌っているようですね？
+DEFEATED_3,"As my expectation, my power isn't enough to kill you...",如我所料，我的能力还不足以杀死你。。。,如吾所料，吾之能力尚不足以殺尔。。。,"Seperti jangkaan saya, kuasa saya tidak cukup untuk bunuh kamu...",予想どおり、私の能力はまだあなたを殺すには足りません。。。
+DEFEATED_4,But I am deeply grateful to you for bringing an end to my suffering...,可是我真的打从心底的感谢你因为你终结了我这长久以来的折磨着与痛苦。。。,然吾誠自心底感謝尔，因尔終結吾此長久以來之折磨與痛苦。。。,Tetapi saya berasa amat bersyurkur kepada kamu kerana telah menamatkan penderitaan saya...,しかし、本当に心から感謝します。あなたが私の長い間の苦しみと苦痛を終わらせてくれたことに。。。
+DEFEATED_5,"Regrets have been no more, thank you for everything in the past...",再也没有遗憾，感谢你在过去所带给我的一切。。。,復無有餘悔，感謝尔在過去所帶給吾之一切。。。,"Penyesalan sudah tiada lagi, terima kasih untuk semua pada masa lepas...",もう後悔はありません。過去に私にもたらしてくれたすべてに感謝します。。。
+DEFEATED_6,Goodbye...,再见。。。,再会。。。,Selamat tinggal...,さようなら。。。
+FIGHT_MISS,MISS,描边,未命中,Pengko,ミス
+SPARE_REFUSED_1,"You apologized, but he refused it...",你道歉，可是他拒绝了。。。,尔道歉，然彼拒之。。。,"Kamu meminta maaf, tetapi dia menolaknya.",あなたは謝罪しましたが、彼はそれを拒否しました。。。
+SPARE_REFUSED_2,It seems like this is not the only way to convince him.,看来这不是唯一能说服他的方法。,观之，此非独说服彼之法。,Kelihatannya ini bukan caranya untuk memujuk dia.,彼を説得する唯一の方法ではないようです。
+FLEE_1,Escaped...,逃脱。。。,逃之。。。,Melarikan diri...,逃げた
+FLEE_2,I've got better to do.,我有更重要的事要做。,吾有更为要之事待为办。,Saya ada hal yang lebih penting untuk diselesaikan.,やることがある。
+FLEE_3,I'm outta here.,我先走咯。,吾将去。,Saya pergi dulu.,俺はここから出る。
+ITEM_HOT_DOG,Thye's Hot Dog,泰式热狗,程泰之香腸,Anjing Panas Zen Thye,チョウタイのソーセージ
+ITEM_SYURGA_FRUIT,Syurga Fruit,天堂果实,天果,Buah Syurga,ヘブンフルーツ
+ITEM_SUPER_RING,Super Ring,超级芝士圈,超凡芝士環,Super Ring,スーパーリングのチーズ味スナック菓子
+ITEM_BING_CHILLING,Bing Chilling,冰淇淋,冰酪,Bing Chilling,ビング・チリング
+ITEM_EATEN,You ate the {item}.,你吃了{item}。,尔食{item}。,Kamu telah makan {item}.,あなたは{item}を食べました。
+ITEM_RECOVERED,You recovered {value} HP!,你恢复了{value}点生命值！,尔恢復矣{value}點生命值！,Kamu telah memulihkan {value} HP.,あなたは{value}ポイントの体力を回復しました！
+ITEM_MAXED,Your HP was maxed out.,你的生命值已满。,尔之生命值已满。,HP kamu telah penuh.,あなたのエイチピーが満タンです。
+ITEM_PAGE,PAGE {page},PAGE {page},PAGE {page},PAGE {page},PAGE {page}
+VICTORY_TITLE,YOU WIN!,你赢了！,尔获胜！,KAMU MENANG!,勝ちました！
+VICTORY_REWARD,You earned {exp} exp and {gold} gold.,你获得{exp}经验值和{gold}金币。,尔得{exp}經驗值及{gold}金幣。,Kamu telah mendapat {exp} exp dan {gold} syiling emas.,あなたは{exp}の経験値と{gold}のゴールドを獲得しました。
+VICTORY_LEVEL_UP,Your LEVEL increased.,你的等级提升了。,尔之品级升華矣。,TAHAP kamu meningkat.,レベルが上がりました。
+GAME_OVER_QUOTE_1,The future depends on you!,未来取决于你！,未來取決於尔！,Masa depan bergantung kepada kamu!,未来はあなた次第です！
+GAME_OVER_QUOTE_2,Don't lose hope!,不要失去希望！,莫失所望！,Jangan kehilangan harapan!,希望を捨てるな！
+GAME_OVER_QUOTE_3,You cannot give up just yet...,你还不能放弃。。。,尔猶不可棄。。。,Kamu tidak boleh berputus asa lagi...,まだあきらめることはできない。。。
+GAME_OVER_TITLE,"Game
+Over","游戏
+结束","遊戲
+終止","Permainan
+Tamat","ゲーム
+オーバー"
+GAME_OVER_DETERMINED,"{name}!
+Stay determined.","{name}!
+保持决心。","{name}!
+保持決心。","{name}!
+Mengekalkan keazamanmu.","{name}!
+決心を持ち続けてください。"

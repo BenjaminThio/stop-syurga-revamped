@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dhhyhm0256bnu"]
+
+[ext_resource type="Texture2D" uid="uid://bvyuxpq8t0kw2" path="res://Sprites/HeartShard/Default/000.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://dvdnvxp1l8n7j" path="res://Sprites/HeartShard/Default/001.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://ctqkebqqf201n" path="res://Sprites/HeartShard/Default/002.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://dr34drto10epg" path="res://Sprites/HeartShard/Default/003.png" id="4"]
+[ext_resource type="Script" uid="uid://cmuehkajtnnej" path="res://Scripts/Battle/Soul/shard.gd" id="5"]
+
+[sub_resource type="SpriteFrames" id="Frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4")
+}],
+"loop": true,
+"name": &"shard_rotate",
+"speed": 5.0
+}]
+
+[node name="Shard" type="AnimatedSprite2D"]
+texture_filter = 1
+sprite_frames = SubResource("Frames")
+animation = &"shard_rotate"
+script = ExtResource("5")

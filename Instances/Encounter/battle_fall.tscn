@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://83p7718eaw32"]
+
+[ext_resource type="Script" uid="uid://xmr6qqmujs2s" path="res://Scripts/Encounter/battle_fall.gd" id="script"]
+[ext_resource type="Texture2D" uid="uid://cxballbtr12s" path="res://Sprites/PlayerHeart/Default/000.png" id="soul"]
+[ext_resource type="Texture2D" uid="uid://bru36cl6prpor" path="res://Sprites/Uncategorized/villain.png" id="villain"]
+
+[node name="BattleFall" type="Node2D" unique_id=233760854]
+script = ExtResource("script")
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=2053222476]
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 1184.0
+offset_bottom = 680.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Villain" type="Sprite2D" parent="." unique_id=1178660482]
+position = Vector2(638.054, 97.766)
+rotation = -0.174533
+scale = Vector2(0.229, 0.228)
+texture = ExtResource("villain")
+
+[node name="Soul" type="Sprite2D" parent="." unique_id=961161068]
+self_modulate = Color(1, 0, 0, 1)
+position = Vector2(576, 448)
+scale = Vector2(5, 5)
+texture = ExtResource("soul")
+
+[node name="Blackout" type="ColorRect" parent="." unique_id=10497212]
+visible = false
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 1184.0
+offset_bottom = 680.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

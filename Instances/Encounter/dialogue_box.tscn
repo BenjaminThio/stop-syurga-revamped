@@ -1,0 +1,109 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Encounter/dialogue_box.gd" id="script"]
+[ext_resource type="Script" path="res://Scripts/Components/localized_label.gd" id="label"]
+[ext_resource type="Script" path="res://Scripts/Components/typewriter.gd" id="typewriter"]
+[ext_resource type="Script" path="res://Scripts/Components/choice_menu.gd" id="menu"]
+[ext_resource type="FontFile" uid="uid://bmyqsxw0abb7v" path="res://Fonts/DTM-Mono.otf" id="font"]
+[ext_resource type="Texture2D" uid="uid://c30bytot8d5sc" path="res://Sprites/Uncategorized/battlefield.png" id="frame"]
+[ext_resource type="Texture2D" uid="uid://b7axeetnbiukx" path="res://Sprites/Rosmah/face1.png" id="face_1"]
+[ext_resource type="Texture2D" uid="uid://7njw5k058xpt" path="res://Sprites/Rosmah/face2.png" id="face_2"]
+[ext_resource type="Texture2D" uid="uid://cxballbtr12s" path="res://Sprites/PlayerHeart/Default/000.png" id="soul"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_speaker"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("face_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("face_2")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="DialogueBox" type="NinePatchRect"]
+offset_left = 184.0
+offset_top = 440.0
+offset_right = 968.0
+offset_bottom = 632.0
+texture = ExtResource("frame")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+script = ExtResource("script")
+
+[node name="Speaker" type="AnimatedSprite2D" parent="."]
+visible = false
+position = Vector2(104, 96)
+scale = Vector2(1.2, 1.2)
+sprite_frames = SubResource("SpriteFrames_speaker")
+
+[node name="Star" type="Label" parent="."]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 32.0
+offset_top = 24.0
+offset_right = 72.0
+offset_bottom = 66.0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 34
+text = "*"
+
+[node name="Text" type="Label" parent="."]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 24.0
+offset_right = 752.0
+offset_bottom = 66.0
+theme_override_constants/line_spacing = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 34
+script = ExtResource("typewriter")
+voice = &"txt_unknown"
+
+[node name="Choices" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = -66.0
+offset_right = -32.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 200
+alignment = 1
+
+[node name="Continue" type="Label" parent="Choices"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 34
+script = ExtResource("label")
+text = "ENCOUNTER_CONTINUE"
+
+[node name="GoBack" type="Label" parent="Choices"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 34
+script = ExtResource("label")
+text = "ENCOUNTER_GO_BACK"
+
+[node name="Soul" type="Sprite2D" parent="."]
+visible = false
+self_modulate = Color(1, 0, 0, 1)
+texture = ExtResource("soul")
+
+[node name="ChoiceMenu" type="Node" parent="." node_paths=PackedStringArray("options", "cursor")]
+script = ExtResource("menu")
+options = [NodePath("../Choices/Continue"), NodePath("../Choices/GoBack")]
+starts_active = false
+columns = 2
+highlight_color = Color(1, 1, 1, 1)
+cursor = NodePath("../Soul")
+cursor_offset = Vector2(-30, 0)

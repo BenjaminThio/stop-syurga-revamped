@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/snd_txt_yifan.ogg-70d7476ded7a44e08f2ecff4db7
 
 [params]
 
-loop=true
+loop=false
 loop_offset=0.0
 bpm=0.0
 beat_count=0

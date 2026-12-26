@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bmqpy5nyhtjdp"]
+
+[ext_resource type="FontFile" uid="uid://bmyqsxw0abb7v" path="res://Fonts/DTM-Mono.otf" id="1"]
+[ext_resource type="Script" path="res://Scripts/Battle/option_label.gd" id="2"]
+
+[node name="OptionLabel" type="Label"]
+custom_minimum_size = Vector2(264, 37)
+theme_override_fonts/font = ExtResource("1")
+theme_override_font_sizes/font_size = 27
+vertical_alignment = 1
+script = ExtResource("2")

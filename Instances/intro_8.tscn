@@ -1,28 +1,112 @@
-[gd_scene load_steps=5 format=3 uid="uid://cnbve4dwae8nr"]
+[gd_scene format=3 uid="uid://cnbve4dwae8nr"]
 
-[ext_resource type="Script" path="res://Scripts/intro_8.gd" id="1_gw0au"]
-[ext_resource type="Texture2D" uid="uid://cx6yc7psrqpee" path="res://Sprites/Intro/intro8.png" id="1_v5do6"]
-[ext_resource type="Texture2D" uid="uid://dyo6osspoc2cq" path="res://Sprites/Intro/question_mark.png" id="2_82bq6"]
-[ext_resource type="Texture2D" uid="uid://dfxxiquwkfa37" path="res://Sprites/Intro/old_galaxy.png" id="3_vmj8n"]
+[ext_resource type="Script" path="res://Scripts/Intro/animated_picture.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://cx6yc7psrqpee" path="res://Sprites/Intro/intro8.png" id="2_galaxy"]
+[ext_resource type="Texture2D" uid="uid://dfxxiquwkfa37" path="res://Sprites/Intro/old_galaxy.png" id="3_old"]
+[ext_resource type="Texture2D" uid="uid://dyo6osspoc2cq" path="res://Sprites/Intro/question_mark.png" id="4_mark"]
+
+[sub_resource type="Animation" id="Animation_show"]
+resource_name = "show"
+length = 9.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Galaxy:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Galaxy:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(2, 2), Vector2(3, 3)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("OldGalaxy:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(2, 2), Vector2(3, 3)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("OldGalaxy:self_modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("QuestionMark:self_modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("QuestionMark:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(1, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05), Vector2(3, 3)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_show"]
+_data = {
+&"show": SubResource("Animation_show")
+}
 
 [node name="Intro8" type="Node2D"]
 modulate = Color(1, 1, 1, 0)
 texture_filter = 1
-script = ExtResource("1_gw0au")
+script = ExtResource("1_script")
 
 [node name="Galaxy" type="Sprite2D" parent="."]
 visible = false
 position = Vector2(200, 150)
 scale = Vector2(2, 2)
-texture = ExtResource("1_v5do6")
+texture = ExtResource("2_galaxy")
 
 [node name="OldGalaxy" type="Sprite2D" parent="."]
 position = Vector2(200, 150)
 scale = Vector2(2, 2)
-texture = ExtResource("3_vmj8n")
+texture = ExtResource("3_old")
 
 [node name="QuestionMark" type="Sprite2D" parent="."]
 self_modulate = Color(1, 1, 1, 0)
 position = Vector2(200, 150)
 scale = Vector2(1e-05, 1e-05)
-texture = ExtResource("2_82bq6")
+texture = ExtResource("4_mark")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries/ = SubResource("AnimationLibrary_show")

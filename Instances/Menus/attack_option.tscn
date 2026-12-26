@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bmy5yfe045sit"]
+
+[ext_resource type="FontFile" uid="uid://bmyqsxw0abb7v" path="res://Fonts/DTM-Mono.otf" id="1"]
+
+[node name="AttackOption" type="Label"]
+auto_translate_mode = 2
+theme_override_fonts/font = ExtResource("1")
+theme_override_font_sizes/font_size = 18
+text = "BONE_CURVE"
+vertical_alignment = 1

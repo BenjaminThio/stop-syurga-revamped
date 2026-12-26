@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://c7hy08buadnlg"]
+
+[ext_resource type="Script" uid="uid://blqasn8dvnsjl" path="res://Scripts/Battle/hit_box.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dq8cb6v2rlbyx" path="res://Sprites/barrier.png" id="2"]
+
+[sub_resource type="RectangleShape2D" id="Shape"]
+size = Vector2(34, 37)
+
+[node name="Barrier" type="Area2D"]
+texture_filter = 1
+script = ExtResource("1")
+stops_bullets = true
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+position = Vector2(0, 0)
+shape = SubResource("Shape")

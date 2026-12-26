@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://ds1v7nll6bpoc"]
+
+[ext_resource type="Texture2D" uid="uid://dblpu1qickkqg" path="res://Sprites/Weapons/Knife/knife_1.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://marndpplaf5s" path="res://Sprites/Weapons/Knife/knife_2.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://8i1q32w2vu0h" path="res://Sprites/Weapons/Knife/knife_3.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://cf7k28atgyq8i" path="res://Sprites/Weapons/Knife/knife_4.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://h7rv4xar5rsu" path="res://Sprites/Weapons/Knife/knife_5.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://l371fapi5bk1" path="res://Sprites/Weapons/Knife/knife_6.png" id="6"]
+[ext_resource type="Script" uid="uid://yxrr7dwo7tvg" path="res://Scripts/Battle/slash.gd" id="7"]
+
+[sub_resource type="SpriteFrames" id="Frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6")
+}],
+"loop": false,
+"name": &"slay",
+"speed": 10.0
+}]
+
+[node name="Slash" type="AnimatedSprite2D"]
+texture_filter = 1
+scale = Vector2(3, 3)
+sprite_frames = SubResource("Frames")
+animation = &"slay"
+script = ExtResource("7")

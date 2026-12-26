@@ -1,0 +1,367 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Encounter/snack_table.gd" id="script"]
+[ext_resource type="Texture2D" uid="uid://c80xvmlpaksir" path="res://Sprites/Rosmah/021.png" id="face"]
+[ext_resource type="Texture2D" uid="uid://cw6ikll1pcah1" path="res://Sprites/Rosmah/004.png" id="mask"]
+[ext_resource type="Texture2D" uid="uid://dwpdluyusudi1" path="res://Sprites/Rosmah/020.png" id="mouth"]
+[ext_resource type="Texture2D" uid="uid://dtwd6ht36qvjn" path="res://Sprites/Rosmah/shard.png" id="crumb"]
+[ext_resource type="Texture2D" uid="uid://bvhbjsysaq8dm" path="res://Sprites/Rosmah/011.png" id="hand_empty"]
+[ext_resource type="Texture2D" uid="uid://cdn6kuruibt2q" path="res://Sprites/Rosmah/012.png" id="hand_ring"]
+[ext_resource type="Texture2D" uid="uid://d11xmx4d8vahg" path="res://Sprites/Rosmah/009.png" id="box"]
+[ext_resource type="Texture2D" uid="uid://mdwr4jkhcdmp" path="res://Sprites/Rosmah/008.png" id="package"]
+[ext_resource type="Texture2D" uid="uid://duafacfasco3m" path="res://Sprites/Rosmah/007.png" id="package_shadow"]
+[ext_resource type="Texture2D" uid="uid://7roxsiglp6pa" path="res://Sprites/Rosmah/006.png" id="left_hand"]
+[ext_resource type="Texture2D" uid="uid://dop0dk1tye0rq" path="res://Sprites/Rosmah/014.png" id="half_ring"]
+[ext_resource type="Texture2D" uid="uid://dgkopwwh158cu" path="res://Sprites/Rosmah/013.png" id="full_ring"]
+[ext_resource type="AudioStream" uid="uid://ct5bp57k1bpi7" path="res://Sounds/snd_eating.ogg" id="eating"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hand"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("hand_empty")
+}, {
+"duration": 1.0,
+"texture": ExtResource("hand_ring")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_take_ring"]
+resource_name = "take_ring"
+length = 10.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RightHand:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.2, 1.5, 1.8, 2, 2.2, 2.3, 2.5, 2.7, 2.9, 3, 3.2, 3.4, 3.6, 3.7, 3.9, 4.1, 4.3, 4.4, 4.6, 4.8, 5.7, 6.1, 6.5, 6.9, 7.3, 7.7, 8.1, 8.5, 8.9, 9.2, 9.5, 10),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(365, 310), Vector2(407, 235), Vector2(450, 220), Vector2(470, 230), Vector2(490, 250), Vector2(470, 250), Vector2(464, 242), Vector2(464, 242), Vector2(490, 250), Vector2(470, 250), Vector2(464, 242), Vector2(464, 242), Vector2(490, 250), Vector2(470, 250), Vector2(464, 242), Vector2(464, 242), Vector2(490, 250), Vector2(470, 250), Vector2(464, 242), Vector2(464, 242), Vector2(490, 250), Vector2(470, 250), Vector2(449, 227), Vector2(449, 227), Vector2(473, 231), Vector2(449, 227), Vector2(473, 231), Vector2(449, 227), Vector2(473, 231), Vector2(438, 234), Vector2(450, 222), Vector2(474, 240), Vector2(492, 216), Vector2(570, 180)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RightHand:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 9.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Snack/HalfRings:emitting")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.575, 5.387, 9.117, 9.263),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Snack/FullRings:emitting")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.575, 5.387, 9.117, 9.263),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false]
+}
+tracks/4/type = "animation"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Snack/Package/AnimationPlayer")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"clips": PackedStringArray("bounce", "[stop]", "bounce", "[stop]"),
+"times": PackedFloat32Array(1.575, 5.387, 9.117, 9.263)
+}
+
+[sub_resource type="Animation" id="Animation_bite"]
+resource_name = "bite"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Face/Mouth:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-3, 19.5), Vector2(-3, 10.3333), Vector2(-20.5, 25), Vector2(-20.5, 25), Vector2(-3, 19.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Face/Mouth:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1.63218), Vector2(0.9, 1.35), Vector2(0.9, 0.45), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("RightHand:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_chew"]
+resource_name = "chew"
+length = 6.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Face/Mouth:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 0.2, 0.8, 1.2, 1.4, 2.0, 2.4, 2.6, 3.2, 3.6, 3.8, 4.4, 4.8, 5.0, 5.6, 6.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-3, 19.5), Vector2(-8, 17), Vector2(0, 13), Vector2(-3, 19.5), Vector2(-8, 17), Vector2(0, 13), Vector2(-3, 19.5), Vector2(-8, 17), Vector2(0, 13), Vector2(-3, 19.5), Vector2(-8, 17), Vector2(0, 13), Vector2(-3, 19.5), Vector2(-8, 17), Vector2(0, 13), Vector2(-3, 19.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Face/Mouth:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0, 2.2, 2.4, 2.6, 2.8, 3.0, 3.2, 3.4, 3.6, 3.8, 4.0, 4.2, 4.4, 4.6, 4.8, 5.0, 5.2, 5.4, 5.6, 5.8, 6.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.8, 1), Vector2(1.1, 1), Vector2(1.2, 0.9), Vector2(1, 0.7), Vector2(1, 0.5), Vector2(1, 1), Vector2(0.8, 1), Vector2(1.1, 1), Vector2(1.2, 0.9), Vector2(1, 0.7), Vector2(1, 0.5), Vector2(1, 1), Vector2(0.8, 1), Vector2(1.1, 1), Vector2(1.2, 0.9), Vector2(1, 0.7), Vector2(1, 0.5), Vector2(1, 1), Vector2(0.8, 1), Vector2(1.1, 1), Vector2(1.2, 0.9), Vector2(1, 0.7), Vector2(1, 0.5), Vector2(1, 1), Vector2(0.8, 1), Vector2(1.1, 1), Vector2(1.2, 0.9), Vector2(1, 0.7), Vector2(1, 0.5), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Face/Crumbs:emitting")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.8, 1.2, 2.0, 2.4, 3.2, 3.6, 4.4, 4.8, 5.6, 6.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, false, true, false, true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ChewingSound:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_rest"]
+resource_name = "rest"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RightHand:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(570, 180), Vector2(365, 310)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ChewingSound:playing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_meal"]
+_data = {
+&"bite": SubResource("Animation_bite"),
+&"chew": SubResource("Animation_chew"),
+&"rest": SubResource("Animation_rest"),
+&"take_ring": SubResource("Animation_take_ring")
+}
+
+[sub_resource type="Animation" id="Animation_bounce"]
+resource_name = "bounce"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 2.5), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.2, 0.95), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_package"]
+_data = {
+&"bounce": SubResource("Animation_bounce")
+}
+
+[node name="SnackTable" type="Node2D"]
+script = ExtResource("script")
+
+[node name="Face" type="Sprite2D" parent="."]
+position = Vector2(635, 111)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("face")
+
+[node name="Mask" type="Sprite2D" parent="Face"]
+position = Vector2(-49.1666, 152.5)
+texture = ExtResource("mask")
+
+[node name="Mouth" type="Sprite2D" parent="Face"]
+position = Vector2(-3, 19.5)
+texture = ExtResource("mouth")
+
+[node name="Crumbs" type="CPUParticles2D" parent="Face"]
+position = Vector2(0, 13)
+emitting = false
+amount = 30
+texture = ExtResource("crumb")
+lifetime = 3.0
+speed_scale = 2.0
+draw_order = 1
+emission_shape = 3
+emission_rect_extents = Vector2(17, 1)
+direction = Vector2(0, 1)
+spread = 145.0
+gravity = Vector2(0, 98)
+initial_velocity_min = 100.0
+initial_velocity_max = 100.0
+angular_velocity_min = -360.0
+angular_velocity_max = 360.0
+angle_min = -360.0
+angle_max = 360.0
+
+[node name="RightHand" type="AnimatedSprite2D" parent="."]
+position = Vector2(365, 310)
+scale = Vector2(1.2, 1.2)
+sprite_frames = SubResource("SpriteFrames_hand")
+
+[node name="Box" type="Sprite2D" parent="."]
+position = Vector2(359.5, 381)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("box")
+
+[node name="Snack" type="Node2D" parent="."]
+position = Vector2(509, 236)
+scale = Vector2(1.2, 1.2)
+
+[node name="Package" type="Sprite2D" parent="Snack"]
+texture = ExtResource("package")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Snack/Package"]
+libraries/ = SubResource("AnimationLibrary_package")
+
+[node name="Shadow" type="Sprite2D" parent="Snack"]
+self_modulate = Color(1, 1, 1, 0.392157)
+scale = Vector2(1, 0.958333)
+texture = ExtResource("package_shadow")
+
+[node name="LeftHand" type="Sprite2D" parent="Snack"]
+position = Vector2(96.6667, 73.3333)
+texture = ExtResource("left_hand")
+
+[node name="HalfRings" type="CPUParticles2D" parent="Snack"]
+position = Vector2(0, -37)
+emitting = false
+amount = 10
+texture = ExtResource("half_ring")
+lifetime = 2.0
+draw_order = 1
+emission_shape = 3
+emission_rect_extents = Vector2(30, 1)
+direction = Vector2(0, -1)
+spread = 50.0
+gravity = Vector2(0, 300)
+initial_velocity_min = 150.0
+initial_velocity_max = 200.0
+angular_velocity_min = -360.0
+angular_velocity_max = 360.0
+angle_max = 360.0
+
+[node name="FullRings" type="CPUParticles2D" parent="Snack"]
+position = Vector2(0, -37)
+emitting = false
+amount = 5
+texture = ExtResource("full_ring")
+lifetime = 2.0
+draw_order = 1
+emission_shape = 3
+emission_rect_extents = Vector2(30, 1)
+direction = Vector2(0, -1)
+spread = 50.0
+gravity = Vector2(0, 300)
+initial_velocity_min = 150.0
+initial_velocity_max = 200.0
+angular_velocity_min = -360.0
+angular_velocity_max = 360.0
+angle_max = 360.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries/ = SubResource("AnimationLibrary_meal")
+next/bite = &"chew"
+next/chew = &"rest"
+next/rest = &"take_ring"
+next/take_ring = &"bite"
+
+[node name="ChewingSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("eating")
+bus = &"sfx"
+playback_type = 1

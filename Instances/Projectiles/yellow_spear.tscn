@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://didc2ohe88sq"]
+
+[ext_resource type="Script" uid="uid://ungkhter3lj2" path="res://Scripts/Battle/Projectiles/yellow_spear.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dqwjrp5vafnlt" path="res://Sprites/yellow_spear.png" id="2"]
+
+[sub_resource type="RectangleShape2D" id="Shape"]
+size = Vector2(16, 13)
+
+[node name="YellowSpear" type="Area2D"]
+texture_filter = 1
+scale = Vector2(0.672, 0.672)
+script = ExtResource("1")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+position = Vector2(0, -9.5)
+shape = SubResource("Shape")

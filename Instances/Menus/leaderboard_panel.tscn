@@ -1,0 +1,233 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Menus/Leaderboard/leaderboard_panel.gd" id="1"]
+[ext_resource type="Theme" path="res://Themes/leaderboard.tres" id="2"]
+[ext_resource type="Script" path="res://Scripts/Components/localized_label.gd" id="3"]
+[ext_resource type="Script" path="res://Scripts/Components/localized_button.gd" id="4"]
+[ext_resource type="Texture2D" path="res://Sprites/Leaderboard/refresh.png" id="5"]
+[ext_resource type="Texture2D" path="res://Sprites/Leaderboard/close.png" id="6"]
+[ext_resource type="Script" path="res://Scripts/Components/loading_heart.gd" id="7"]
+[ext_resource type="Script" path="res://Scripts/Menus/Leaderboard/your_rank_bar.gd" id="8"]
+[ext_resource type="PackedScene" path="res://Instances/Menus/leaderboard_row.tscn" id="9"]
+[ext_resource type="Script" path="res://Scripts/Components/entrance.gd" id="10"]
+[ext_resource type="Script" path="res://Scripts/Menus/Leaderboard/leaderboard_list.gd" id="11"]
+
+[node name="LeaderboardPanel" type="Control"]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+theme = ExtResource("2")
+script = ExtResource("1")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0, 0, 0, 0.85)
+
+[node name="Frame" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 176.0
+offset_top = 24.0
+offset_right = 976.0
+offset_bottom = 624.0
+theme_type_variation = &"Frame"
+
+[node name="Content" type="VBoxContainer" parent="Frame"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="HBoxContainer" parent="Frame/Content"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Frame/Content/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "LEADERBOARD_TITLE"
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+script = ExtResource("3")
+
+[node name="Refresh" type="Button" parent="Frame/Content/Header"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 48)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+icon = ExtResource("5")
+icon_alignment = 1
+script = ExtResource("4")
+
+[node name="Close" type="Button" parent="Frame/Content/Header"]
+custom_minimum_size = Vector2(56, 48)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+icon = ExtResource("6")
+icon_alignment = 1
+script = ExtResource("4")
+sound = &""
+
+[node name="UpperLine" type="HSeparator" parent="Frame/Content"]
+layout_mode = 2
+
+[node name="Middle" type="Control" parent="Frame/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="Scroll" type="ScrollContainer" parent="Frame/Content/Middle"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+scroll_deadzone = 12
+
+[node name="Margin" type="MarginContainer" parent="Frame/Content/Middle/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+theme_override_constants/margin_right = 6
+
+[node name="Lines" type="VBoxContainer" parent="Frame/Content/Middle/Scroll/Margin"]
+layout_mode = 2
+mouse_filter = 1
+
+[node name="List" type="Control" parent="Frame/Content/Middle/Scroll/Margin/Lines" node_paths=PackedStringArray("scroll")]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 1
+script = ExtResource("11")
+scroll = NodePath("../../..")
+
+[node name="More" type="Button" parent="Frame/Content/Middle/Scroll/Margin/Lines"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+mouse_filter = 1
+mouse_default_cursor_shape = 2
+text = "LEADERBOARD_LOAD_MORE"
+script = ExtResource("4")
+
+[node name="Message" type="VBoxContainer" parent="Frame/Content/Middle"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Heart" type="Control" parent="Frame/Content/Middle/Message"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(80, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="LoadingHeart" type="Sprite2D" parent="Frame/Content/Middle/Message/Heart"]
+position = Vector2(40, 30)
+script = ExtResource("7")
+
+[node name="MessageText" type="Label" parent="Frame/Content/Middle/Message"]
+unique_name_in_owner = true
+auto_translate_mode = 2
+layout_mode = 2
+text = "Loading..."
+horizontal_alignment = 1
+autowrap_mode = 2
+script = ExtResource("3")
+
+[node name="Retry" type="Button" parent="Frame/Content/Middle/Message"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+text = "LEADERBOARD_RETRY"
+script = ExtResource("4")
+
+[node name="LowerLine" type="HSeparator" parent="Frame/Content"]
+layout_mode = 2
+
+[node name="YourRank" type="VBoxContainer" parent="Frame/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+theme_override_constants/separation = 4
+script = ExtResource("8")
+
+[node name="Captions" type="HBoxContainer" parent="Frame/Content/YourRank"]
+layout_mode = 2
+
+[node name="Caption" type="Label" parent="Frame/Content/YourRank/Captions"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_font_sizes/font_size = 22
+text = "LEADERBOARD_YOUR_RANK"
+script = ExtResource("3")
+
+[node name="Status" type="Label" parent="Frame/Content/YourRank/Captions"]
+unique_name_in_owner = true
+auto_translate_mode = 2
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
+theme_override_font_sizes/font_size = 22
+text = "not sent yet"
+script = ExtResource("3")
+
+[node name="OwnRow" parent="Frame/Content/YourRank" instance=ExtResource("9")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="NotPlayed" type="Label" parent="Frame/Content/YourRank"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+theme_override_font_sizes/font_size = 24
+text = "LEADERBOARD_NOT_PLAYED"
+vertical_alignment = 1
+autowrap_mode = 2
+script = ExtResource("3")
+
+[node name="Hint" type="Label" parent="Frame/Content"]
+unique_name_in_owner = true
+auto_translate_mode = 2
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.5, 0.5, 1)
+theme_override_font_sizes/font_size = 22
+text = "[Z] - Refresh   [X] - Back"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+script = ExtResource("3")
+
+[node name="Entrance" type="Node" parent="." node_paths=PackedStringArray("container")]
+unique_name_in_owner = true
+script = ExtResource("10")
+container = NodePath("../Frame/Content/Middle/Scroll/Margin/Lines/List")
+plays_on_ready = false
+duration = 0.3
+delay_between = 0.03
+
+[connection signal="pressed" from="Frame/Content/Header/Refresh" to="." method="_load"]
+[connection signal="pressed" from="Frame/Content/Header/Close" to="." method="_close"]
+[connection signal="pressed" from="Frame/Content/Middle/Scroll/Margin/Lines/More" to="." method="_load_more"]
+[connection signal="pressed" from="Frame/Content/Middle/Message/Retry" to="." method="_load"]

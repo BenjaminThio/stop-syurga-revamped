@@ -1,9 +1,8 @@
 9cad1ddce9e5a63143ba340c9520626b
-::res://::1798219674
+::res://::1798267513
 default_bus_layout.tres::AudioBusLayout::5436213734414718113::1797949017::0::1::::<><><>0<>0<><>::
 export_presets.cfg::TextFile::-1::1798005234::0::1::::<><><>0<>0<><>::
 icon.svg::CompressedTexture2D::7925713563420096143::1700222995::1709167274::1::::<><><>0<>0<>29ede12ed1a105acc82a3f56b7d1f916<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.s3tc.ctex<*>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.etc2.ctex::
-README.md::TextFile::-1::1797950349::0::1::::<><><>0<>0<><>::
 ::res://EasterEgg/::1797933225
 ::res://EasterEgg/Scripts/::1797931805
 easter_egg_player.gd::GDScript::7694077278461101710::1798004233::0::1::::MuseumVisitor<>CharacterBody3D<><>0<>0<><>::

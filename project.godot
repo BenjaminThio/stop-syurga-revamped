@@ -14,14 +14,12 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 [application]
 
-config/quit_on_go_back=false
 config/name="Stop Syurga"
 config/version="3.0"
 run/main_scene="res://Scenes/boot.tscn"
+config/quit_on_go_back=false
 config/features=PackedStringArray("4.7", "GL Compatibility")
 boot_splash/bg_color=Color(0, 0, 0, 1)
-boot_splash/show_image=true
-boot_splash/stretch_mode=1
 boot_splash/use_filter=false
 boot_splash/image="res://Sprites/boot_heart.png"
 config/icon="res://Sprites/Logo/icon.png"
@@ -48,8 +46,8 @@ gdscript/warnings/unsafe_method_access=1
 [display]
 
 window/size/resizable=false
-window/handheld/orientation=6
 window/stretch/mode="canvas_items"
+window/handheld/orientation=6
 
 [input]
 
